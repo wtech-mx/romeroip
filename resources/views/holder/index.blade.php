@@ -26,7 +26,7 @@ Owners
 
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table table-striped table-hover table_id">
+                        <table class="table table-striped table-hover table_id" data-owner-directory data-edit-base="{{ url('/holder/edit') }}">
                             <thead class="thead">
                                 <tr class="text-center">
                                     <th>No</th>

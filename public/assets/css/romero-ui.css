@@ -110,7 +110,7 @@ body.legal-shell, body.ui-auth {
 .legal-shell .tm-value { display: flex; align-items: center; min-height: 44px; }
 .legal-shell #general .tm-field.is-tall { min-height: 64px; }
 .legal-shell label, .legal-shell .form-label { color: #62636f; font-weight: 500; }
-.legal-shell .form-control:focus, .ui-auth .form-control:focus, .legal-shell .tm-field:focus-within { border-color: #a69c6c !important; box-shadow: 0 0 0 3px rgba(242,217,107,.2) !important; }
+
 .legal-shell .btn, .ui-auth .btn, .legal-shell .tm-btn,
 .legal-shell .tm-search-panel .btn, .legal-shell .tm-results-panel .btn, .legal-shell .tm-index-actions .btn {
   border-radius: 50px !important; border: 1px solid var(--ui-line) !important;
@@ -122,7 +122,7 @@ body.legal-shell, body.ui-auth {
 .legal-shell button[type="submit"], .legal-shell .tm-search-panel button[type="submit"], .legal-shell .tm-btn-save,
 .legal-shell .tm-index-actions .tm-primary-action { background: var(--ui-ink) !important; color: #fff !important; border-color: var(--ui-ink) !important; }
 .legal-shell .btn-danger, .legal-shell .btn_remove { background: #fff0ee !important; color: #a34039 !important; border-color: #f0d9d6 !important; }
-.legal-shell .btn:hover, .legal-shell .tm-btn:hover, .ui-auth .btn:hover { box-shadow: 0 4px 12px rgba(38,39,56,.1) !important; }
+.legal-shell .btn:hover, .legal-shell .tm-btn:hover, .ui-auth .btn:hover, .legal-shell .legal-control-feedback:hover { box-shadow: 0 4px 12px rgba(38,39,56,.1) !important; }
 .legal-shell .table { color: var(--ui-ink); }
 .legal-shell .table thead th { background: #f7f7fa !important; color: var(--ui-muted); border-color: var(--ui-line); font-size: 11px; font-weight: 500; letter-spacing: .045em; padding: 16px !important; }
 .legal-shell .table td { border-color: var(--ui-line); padding: 16px !important; font-weight: 400; }
@@ -202,7 +202,7 @@ body.legal-shell, body.ui-auth {
 .legal-shell .tm-approved-section .tm-field-emphasis :is(.tm-input, .tm-select, .tm-value, .tm-date-display) { font-weight: 600; }
 
 .legal-shell .tm-compact-file .tm-field:focus-within { box-shadow: none !important; border-color: var(--ui-line) !important; }
-.legal-shell .tm-compact-file :is(input, select, textarea):focus { box-shadow: none !important; border-color: #a7abb4 !important; outline: 1px solid #8a909b; outline-offset: -1px; background: transparent !important; }
+.legal-shell .tm-compact-file :is(input, select, textarea):focus-visible { box-shadow: none !important; border-color: #a7abb4 !important; outline: 1px solid #8a909b; outline-offset: -1px; background: transparent !important; }
 .legal-shell .tm-compact-file :is(input, select, textarea):focus-visible { outline: 1px solid #8a909b; outline-offset: -1px; }
 @media (min-width: 768px) {
   .legal-shell .tm-compact-file :is(#references, #general, #maintenance, #trademark-section) .tm-field-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -438,8 +438,7 @@ body.legal-shell, body.ui-auth {
 .legal-shell .tm-compact-file .tm-contact-section .select2-selection--single { height: 100%; min-height: 40px; display: flex; align-items: center; border: 0 !important; border-radius: 0 !important; background: transparent !important; padding: 0; }
 .legal-shell .tm-compact-file .tm-contact-section .select2-selection__rendered { white-space: pre-wrap; overflow-wrap: anywhere; text-overflow: clip; line-height: 1.4; padding: 8px 30px 8px 9px; font-size: 14px; width: 100%; }
 .legal-shell .tm-compact-file .tm-contact-section .select2-selection__arrow { right: 8px; top: 50%; transform: translateY(-50%); height: 24px; }
-.legal-shell .tm-contact-section .select2-container--focus .select2-selection,
-.legal-shell .tm-contact-section .select2-container--open .select2-selection { outline: 1px solid #8a909b; outline-offset: -1px; }
+
 .tm-contact-options .select2-results__option { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.4; font-family: 'Inter', sans-serif; font-size: 14px; padding: 10px 12px; border-bottom: 1px solid var(--ui-line); }
 .tm-contact-options .select2-results__option:last-child { border-bottom: 0; }
 .tm-contact-options .select2-results__options { max-height: 320px !important; }
@@ -547,7 +546,7 @@ body.legal-shell, body.ui-auth {
 .legal-shell .tm-search-page .tm-date-feedback { display: block; font-size: 12px; color: #b33b3b; }
 .legal-shell .tm-search-page .tm-date-feedback[hidden] { display: none; }
 .legal-shell .tm-index-page .tm-search-panel select.form-control { appearance: none !important; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23646b7d' stroke-width='1.5'/%3E%3C/svg%3E") !important; background-repeat: no-repeat !important; background-position: right 12px center !important; padding-right: 34px; }
-.legal-shell .tm-index-page .tm-search-panel .form-control:focus { outline: 1px solid #8a909b !important; outline-offset: -1px; border-color: #8a909b !important; box-shadow: none !important; }
+.legal-shell .tm-index-page .tm-search-panel .form-control:focus-visible { outline: 1px solid #8a909b !important; outline-offset: -1px; border-color: #8a909b !important; box-shadow: none !important; }
 /* November refinements are scoped to record headers and trademark search. */
 .legal-shell .tm-compact-file .tm-record-header .tm-title { display: block; font: 600 24px/1.25 'Inter', sans-serif; letter-spacing: normal; margin: 0; overflow-wrap: anywhere; }
 .legal-shell .tm-record-header .tm-title .tm-status-pill { display: inline-block; vertical-align: middle; margin-left: 10px; white-space: nowrap; font: 500 12px/1.3 'Inter', sans-serif; letter-spacing: normal; }
@@ -780,12 +779,11 @@ html:has(.tm-search-page) { scrollbar-gutter: stable; }
 @media(max-width:575px) { .legal-shell .legal-header-tools { grid-template-columns: auto auto auto; } }
 
 /* November 16: profile, keyboard focus, shared feedback, and Owners. */
-.legal-shell [data-sidebar-toggle]:focus,
-.legal-shell [data-sidebar-toggle]:focus-visible { outline: 2px solid #b7d2fb !important; outline-offset: 3px; box-shadow: 0 0 0 2px #e9f1ff !important; }
+
 .legal-shell .legal-header-tools .legal-profile-button { width: 36px; height: 36px; min-width: 36px; padding: 0; border: 0; border-radius: 50%; background: transparent; gap: 0; }
 .legal-shell .legal-header-avatar { width: 36px; height: 36px; }
 .legal-avatar-initials { display: grid; place-items: center; width: 100%; height: 100%; background: #9698b9; color: #fff; font-size: 12px; }
-.legal-shell .legal-profile-menu { width: 310px; max-width: calc(100vw - 24px); min-width: 0; padding: 16px 10px 10px; margin-top: 10px !important; border-radius: 20px; background: rgba(255,255,255,.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 18px 45px rgba(0,0,0,.14),0 4px 12px rgba(0,0,0,.06); max-height: calc(100dvh - 80px); overflow-y: auto; }
+.legal-shell .legal-profile-menu { width: 310px; max-width: calc(100vw - 24px); min-width: 0; padding: 16px 10px 10px; margin-top: 10px !important; border-radius: 20px;  max-height: calc(100dvh - 80px); overflow-y: auto; }
 .legal-profile-summary { display: flex; align-items: center; gap: 12px; padding: 0 6px 12px; }
 .legal-profile-summary > div { min-width: 0; }
 .legal-profile-summary strong { display: block; font: 600 15px/1.35 Inter,sans-serif; color: #17181c; overflow-wrap: anywhere; }
@@ -807,7 +805,7 @@ html:has(.tm-search-page) { scrollbar-gutter: stable; }
 .legal-shell a.tm-result-reference:focus-visible { color: #065bff !important; text-decoration: none !important; cursor: pointer; }
 .legal-shell :is(.btn,.tm-btn,[data-sidebar-toggle],.legal-profile-button,.legal-header-icon,.legal-new-button,.dropdown-item,.tm-date-picker,.tm-column-sort) { transition: translate 140ms ease,scale 140ms ease,background-color 140ms ease,box-shadow 140ms ease; }
 .legal-shell :is(.btn,.tm-btn,[data-sidebar-toggle],.legal-profile-button,.legal-header-icon,.legal-new-button,.dropdown-item,.tm-date-picker,.tm-column-sort):not(:disabled):not([aria-disabled="true"]):active { translate: 0 1px; scale: .98; box-shadow: 0 1px 3px rgba(38,39,56,.08) !important; }
-.legal-shell :is(.legal-profile-button,.legal-header-icon,.legal-new-button,[data-sidebar-toggle]):hover { box-shadow: 0 3px 9px rgba(38,39,56,.1); }
+
 .legal-shell .owner-page { max-width: 1000px; padding: 24px; margin: 0 auto 32px 0; font-family: Inter,sans-serif; }
 .owner-heading { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 18px; }
 .legal-shell .owner-heading h1 { font: 600 22px/1.3 Inter,sans-serif; margin: 0; letter-spacing: normal; }
@@ -827,7 +825,7 @@ html:has(.tm-search-page) { scrollbar-gutter: stable; }
 .owner-address-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
 .owner-address-row + .owner-address-row { margin-top: 16px; }
 .legal-shell .owner-section .form-control { width: 100%; min-height: 36px; padding: 7px 10px; font: 400 14px/1.4 Inter,sans-serif; color: #24252b; background-color: #f7f7fa !important; border: 1px solid #e0e3ef !important; border-radius: 8px !important; box-shadow: none !important; }
-.legal-shell .owner-section .form-control:focus { border-color: #a9c7f4 !important; outline: 2px solid #dceaff !important; outline-offset: 0; }
+
 .legal-shell .owner-section textarea.form-control { min-height: 92px; height: auto; resize: vertical; }
 .legal-shell .owner-section select { appearance: none; padding-right: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='m2 4 4 4 4-4' fill='none' stroke='%23777c8b' stroke-width='1.3'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
 .legal-shell .owner-add-address { margin-top: 10px; padding: 6px 12px; min-height: 32px; }
@@ -853,7 +851,7 @@ html:has(.tm-search-page) { scrollbar-gutter: stable; }
 .legal-shell .owner-section .select2-selection__rendered { font: 400 14px/34px Inter,sans-serif; color: #24252b; padding-left: 10px; padding-right: 32px; }
 .legal-shell .owner-section .select2-selection__arrow { height: 34px; right: 10px; }
 .legal-shell .owner-section .select2-selection__arrow b { width: 7px; height: 7px; border: solid #777c8b; border-width: 0 1px 1px 0; transform: rotate(45deg); margin-top: -5px; }
-.legal-shell .owner-section .select2-container--focus .select2-selection { border-color: #a9c7f4; outline: 2px solid #dceaff; }
+
 
 /* November 18: scoped menu proportions, column settings, and Company alignment. */
 .legal-shell .legal-new .dropdown-menu { width: 210px; max-width: calc(100vw - 24px); min-width: 0; padding: 8px 10px; box-sizing: border-box; }
@@ -884,8 +882,8 @@ html:has(.tm-search-page) { scrollbar-gutter: stable; }
 .owner-address-row[data-additional-address] { position: relative; padding-top: 34px; }
 .legal-shell .owner-remove-address { position: absolute; right: 0; top: 0; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #0d0d0d; color: #fff; cursor: pointer; transition: background-color 150ms ease; }
 .legal-shell .owner-remove-address:hover { background: #303036; }
-.legal-shell .legal-topbar.legal-topbar-global.legal-search-frosted { background: rgba(248,249,251,.78) !important; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); overflow: visible; }
-.legal-search-frosted::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 8px; pointer-events: none; background: linear-gradient(rgba(248,249,251,.25),rgba(248,249,251,0)); }
+.legal-shell .legal-topbar.legal-topbar-global.legal-search-frosted { background: rgba(248,249,251,.62) !important; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-radius: 18px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.55),0 3px 12px rgba(38,39,56,.04) !important; overflow: visible; }
+.legal-search-frosted::after { display: none; content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 8px; pointer-events: none; background: linear-gradient(rgba(248,249,251,.25),rgba(248,249,251,0)); }
 @media(max-width:1000px) { .tm-column-preferences [data-column-options] { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width:650px) {
  .owner-page form[data-owner-type="Company"] .owner-information-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -895,3 +893,79 @@ html:has(.tm-search-page) { scrollbar-gutter: stable; }
 @media(max-width:420px) { .tm-column-preferences [data-column-options],.owner-page form[data-owner-type="Company"] .owner-contact-grid { grid-template-columns: 1fr; } }
 @media(prefers-reduced-transparency:reduce) { .legal-shell .legal-topbar.legal-topbar-global.legal-search-frosted { background: #f8f9fb !important; backdrop-filter: none; -webkit-backdrop-filter: none; } }
 @media(prefers-reduced-motion:reduce) { .legal-shell .tm-results-table .tm-pencil-link::before { transition: none; } }
+
+/* New Owner overlays the current workspace without changing its layout. */
+.owner-drawer{position:fixed;inset:8px 8px 8px auto;margin:0;width:min(450px,calc(100vw - 16px));max-width:none;height:calc(100dvh - 16px);max-height:none;padding:0;border:1px solid rgba(255,255,255,.8);border-radius:24px;background:rgba(249,250,255,.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 12px 45px #18223926;color:#24262e;overflow:hidden;opacity:0;transform:translateX(calc(100% + 16px));transition:transform 230ms ease,opacity 230ms ease;font-family:Inter,sans-serif}
+.owner-drawer.is-open{opacity:1;transform:translateX(0)}
+.owner-drawer::backdrop{background:rgba(35,43,65,.12)}
+.owner-drawer form{height:100%;display:flex;flex-direction:column;margin:0}
+.owner-drawer header{display:flex;align-items:center;justify-content:space-between;padding:20px 24px 12px;flex-shrink:0}
+.owner-drawer h2{font:600 24px Inter,sans-serif;letter-spacing:normal;margin:0}
+.owner-drawer header button{border:0;border-radius:50%;width:32px;height:32px;background:#ffffffb3;font-size:24px;line-height:1;color:#24262e}
+.owner-drawer-body{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:8px 24px 12px;min-height:0}
+.owner-drawer label,.owner-drawer legend{font:400 13px Inter,sans-serif;letter-spacing:normal;color:#24262e;margin-bottom:5px;display:block}
+.owner-drawer fieldset{margin:0 0 15px;padding:0;border:0}
+.owner-drawer fieldset label{display:inline-flex;align-items:center;margin:0 18px 0 0;gap:7px}
+.owner-drawer input[type=radio]{accent-color:#287bff;width:15px;height:15px}
+.owner-drawer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.owner-drawer .full{grid-column:1/-1}
+.owner-drawer input:not([type=radio]):not([type=hidden]),.owner-drawer select,.owner-drawer textarea{width:100%;min-width:0;border:1px solid #d7dbea;border-radius:10px;background:#ffffff55;color:#24262e;font:400 13px Inter,sans-serif;letter-spacing:normal;padding:7px 10px;height:34px;box-sizing:border-box}
+.owner-drawer input::placeholder,.owner-drawer textarea::placeholder{color:#8991a7}
+.owner-drawer :is(input,select,textarea,button):focus-visible{outline:2px solid #b5d6fa;outline-offset:1px}
+.owner-drawer select{padding-right:24px;text-overflow:ellipsis}
+.owner-drawer textarea{height:64px;resize:vertical;display:block;margin-top:5px}
+.owner-drawer .drawer-address{position:relative;margin-top:14px}
+.owner-drawer .drawer-address label{margin:0 0 12px}
+.owner-drawer .drawer-address button{position:absolute;right:0;top:0;background:#24262e;color:white;width:24px;height:24px;border:0;border-radius:50%;font-size:18px;line-height:1}
+.owner-drawer .drawer-address:first-child button{display:none}
+.owner-drawer .drawer-address:not(:first-child){padding-top:30px}
+.owner-drawer footer{display:flex;justify-content:flex-end;gap:10px;padding:12px 24px 18px;flex-shrink:0}
+.owner-drawer footer button,.owner-drawer .drawer-add{border-radius:24px;border:1px solid #d7dbea;background:#ffffff60;color:#24262e;font:400 13px Inter,sans-serif;padding:7px 18px;min-height:32px}
+.owner-drawer footer button[type=submit]{background:#24262e;color:#fff;border-color:#24262e}
+.owner-drawer [hidden]{display:none!important}
+.owner-drawer small,.owner-drawer [data-owner-error]{color:#a62735;font-size:12px}
+.owner-drawer .drawer-birth{display:flex;position:relative}
+.owner-drawer .drawer-birth input:first-child{padding-right:34px}
+.owner-drawer .drawer-birth input[type=date]{position:absolute;right:0;top:0;width:32px;padding:5px;color:transparent;background:transparent;border:0}
+.owner-drawer .drawer-birth input[type=date]::-webkit-datetime-edit{display:none}
+@media(prefers-reduced-motion:reduce){.owner-drawer{transition:none}}
+
+.legal-shell .legal-menu-glass { background: rgba(255,255,255,.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.65); box-shadow: 0 18px 45px rgba(0,0,0,.14),0 4px 12px rgba(0,0,0,.06); }
+
+/* November 24: shared header feedback and state-driven icon animation. */
+.legal-shell .legal-control-feedback { transition: translate 140ms ease,scale 140ms ease,background-color 140ms ease,box-shadow 140ms ease; }
+.legal-shell .legal-control-feedback:hover { transform: translateY(-1px); }
+.legal-new-button .legal-chevron { transition: transform 200ms ease; transform: rotate(45deg); }
+.legal-new-button[aria-expanded="true"] .legal-chevron { transform: rotate(225deg); }
+.legal-shell [data-global-clear] { position: relative; border-radius: 50%; }
+.legal-shell [data-global-clear]::before { content: ''; position: absolute; width: 24px; height: 24px; left: 50%; top: 50%; transform: translate(-50%,-50%); background: #f2f2f2; border-radius: 50%; opacity: 0; transition: opacity 200ms ease; pointer-events: none; }
+.legal-shell [data-global-clear]:hover::before { opacity: 1; }
+.legal-shell [data-global-clear] i { display: block; position: relative; font-size: 16px; transform: rotate(0); transition: transform 200ms ease; }
+.legal-shell [data-global-clear]:hover i { transform: rotate(90deg); }
+.legal-shell [data-sidebar-toggle] i { display: block; transform: rotate(0); transition: transform 250ms ease; }
+.legal-shell [data-sidebar-toggle][aria-expanded="false"] i { transform: rotate(180deg); }
+/* Argon's hide animation starts with opacity:1 on first paint. Closed menus must never paint. */
+.legal-shell .legal-header-tools .dropdown-menu:not(.show) { display: none !important; visibility: hidden !important; opacity: 0 !important; animation: none !important; pointer-events: none; }
+.legal-shell .legal-header-tools .dropdown-menu.show { display: block; visibility: visible; opacity: 1; animation: none !important; pointer-events: auto; }
+/* Same visual checkbox as Customize Columns; the existing 18px hit area is retained. */
+.legal-shell .tm-results-table [data-column="select"] { text-align: center !important; vertical-align: middle !important; padding-left: 8px !important; padding-right: 8px !important; }
+.legal-shell .tm-results-table [data-column="select"] .form-check-input { appearance: none; -webkit-appearance: none; display: block; position: relative; float: none; width: 18px; height: 18px; margin: 0 auto !important; border: 0 !important; background: transparent !important; box-shadow: none !important; border-radius: 50%; cursor: pointer; }
+.legal-shell .tm-results-table [data-column="select"] .form-check-input::before { content: ''; position: absolute; width: 14px; height: 14px; top: 2px; left: 2px; box-sizing: border-box; border: 1px solid #c6c9d1; border-radius: 50%; background: #fff; }
+.legal-shell .tm-results-table [data-column="select"] .form-check-input:checked::before { border-color: #111; background: #111 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3.5 8 3 3 6-6' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px; }
+.legal-shell .tm-results-table [data-column="select"] .form-check-input:indeterminate::before { border-color: #111; background: #111; box-shadow: inset 0 0 0 3px #fff; }
+.legal-shell .tm-results-table a.tm-result-reference { display: inline-block; max-width: 100%; color: var(--ui-ink) !important; font-weight: 500; cursor: pointer; text-decoration: none !important; background-image: linear-gradient(currentColor,currentColor); background-size: 0% 1px; background-position: left bottom; background-repeat: no-repeat; transition: background-size 200ms ease; }
+.legal-shell .tm-results-table a.tm-result-reference:is(:hover,:focus-visible) { color: var(--ui-ink) !important; background-size: 100% 1px; }
+/* One neutral keyboard indicator, following each control's existing border radius. */
+:is(.legal-shell,.ui-auth) :is(a,button,input,select,textarea,[tabindex],[role="combobox"]):focus { outline: none !important; box-shadow: none !important; }
+:is(.legal-shell,.ui-auth) :is(a,button,input,select,textarea,[tabindex],[role="combobox"]):focus-visible { outline: 1.5px solid #9699a1 !important; outline-offset: 1px !important; box-shadow: none !important; }
+.legal-shell :is(.tm-field,.tm-mark-logo,.tm-control,.legal-global-search,.legal-quick-search):focus-within { outline: none !important; box-shadow: none !important; }
+.legal-shell :is(.legal-global-search,.legal-quick-search):has(input:focus-visible) { outline: 1.5px solid #9699a1 !important; outline-offset: 1px; }
+.legal-shell :is(.legal-global-search,.legal-quick-search) input:focus-visible { outline: none !important; }
+@media(prefers-reduced-motion:reduce) {
+ .legal-shell .legal-control-feedback,.legal-new-button .legal-chevron,.legal-shell [data-global-clear] i,.legal-shell [data-global-clear]::before,.legal-shell [data-sidebar-toggle] i,.legal-shell .tm-results-table a.tm-result-reference { transition: none !important; }
+ .legal-shell .legal-control-feedback:hover { transform: none; }
+}
+
+.legal-shell .tm-compact-file select.tm-country-select:focus-visible { outline: 1.5px solid #9699a1 !important; outline-offset: -1px !important; }
+
+:is(.legal-shell,.ui-auth) .form-control:focus { border-color: #cfd2da !important; }

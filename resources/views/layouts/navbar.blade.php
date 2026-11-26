@@ -5,9 +5,9 @@
     $isFileEdit = Route::is('edit.trademarks');
     $signedUser = Auth::user();
 @endphp
-<nav aria-label="Main navigation" class="legal-navbar legal-topbar legal-topbar-global {{ Route::is('index.trademarks', 'advance_search') && config('kept.search_frosted_header') ? 'legal-search-frosted' : '' }}" id="navbarBlur">
+<nav aria-label="Main navigation" class="legal-navbar legal-topbar legal-topbar-global {{ $isTrademarkModule && config('kept.search_frosted_header') ? 'legal-search-frosted' : '' }}" id="navbarBlur">
     <div class="legal-topbar-left">
-        <button type="button" class="legal-menu-toggle" id="legalMobileSidebarToggle" data-sidebar-toggle aria-label="Toggle sidebar" aria-controls="sidenav-main" aria-expanded="true"><i class="bi bi-list" aria-hidden="true"></i></button>
+        <button type="button" class="legal-menu-toggle legal-control-feedback" id="legalMobileSidebarToggle" data-sidebar-toggle aria-label="Toggle sidebar" aria-controls="sidenav-main" aria-expanded="true"><i class="bi bi-list" aria-hidden="true"></i></button>
         <nav aria-label="Breadcrumb"><ol class="legal-breadcrumb">
             <li><a href="{{ $isTrademarkModule ? route('index.trademarks') : route('dashboard') }}">{{ $isTrademarkModule ? 'Trademarks' : 'Dashboard' }}</a></li>
             @if($isOpenFile)
@@ -24,24 +24,24 @@
         <span class="legal-global-status" role="status" aria-live="polite" hidden></span>
     </form>
     <div class="dropdown legal-new">
-        <button class="legal-new-button" type="button" data-bs-toggle="dropdown" aria-expanded="false">+ New <span class="legal-chevron" aria-hidden="true"></span></button>
-        <ul class="dropdown-menu dropdown-menu-end">
+        <button class="legal-new-button legal-control-feedback" type="button" data-bs-toggle="dropdown" aria-expanded="false">+ New <span class="legal-chevron" aria-hidden="true"></span></button>
+        <ul class="dropdown-menu dropdown-menu-end legal-menu-glass">
             <li><a class="dropdown-item" href="{{ route('create.trademarks') }}">New Trademark</a></li>
-            <li><a class="dropdown-item" href="{{ route('create.holder') }}">New Owner</a></li>
+            <li><button class="dropdown-item" type="button" data-new-owner>New Owner</button></li>
             <li><a class="dropdown-item" href="{{ route('create.clients') }}">New Client</a></li>
             <li><a class="dropdown-item" href="{{ route('tasks.create') }}">New Task</a></li>
             <li><a class="dropdown-item" href="{{ route('events.create') }}">New Event</a></li>
         </ul>
     </div>
     <div class="dropdown">
-        <button class="legal-header-icon" type="button" aria-label="Notifications" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-bell" aria-hidden="true"></i></button>
+        <button class="legal-header-icon legal-control-feedback" type="button" aria-label="Notifications" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-bell" aria-hidden="true"></i></button>
         <div class="dropdown-menu dropdown-menu-end p-3"><p class="mb-0 text-sm">No notifications.</p></div>
     </div>
     <div class="dropdown legal-profile">
-        <button class="legal-profile-button" type="button" id="legalProfileButton" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ $signedUser->name }}" title="{{ $signedUser->name }}">
+        <button class="legal-profile-button legal-control-feedback" type="button" id="legalProfileButton" data-bs-toggle="dropdown" aria-expanded="false" aria-label="{{ $signedUser->name }}" title="{{ $signedUser->name }}">
             @include('shared.profile-avatar', ['user' => $signedUser, 'avatarClass' => 'legal-header-avatar'])
         </button>
-        <ul class="dropdown-menu dropdown-menu-end legal-profile-menu" aria-labelledby="legalProfileButton">
+        <ul class="dropdown-menu dropdown-menu-end legal-profile-menu legal-menu-glass" aria-labelledby="legalProfileButton">
             <li class="legal-profile-summary">
                 @include('shared.profile-avatar', ['user' => $signedUser, 'avatarClass' => 'legal-menu-avatar'])
                 <div><strong>{{ $signedUser->name }}</strong>

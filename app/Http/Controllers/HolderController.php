@@ -31,6 +31,7 @@ class HolderController extends Controller
             'company_name' => 'required|string|max:255', 'country' => 'nullable|string|max:255', 'notas' => 'sometimes|nullable|string',
             'rfc' => 'sometimes|nullable|string|max:30', 'curp' => 'sometimes|nullable|string|max:30',
             'sex' => 'sometimes|nullable|in:Female,Male,Other', 'date_of_birth' => 'sometimes|nullable|date_format:Y-m-d|before_or_equal:today',
+            'contact_name' => 'sometimes|nullable|string|max:255',
             'place_of_birth' => 'sometimes|nullable|string|max:255',
             'telephone_secondary' => 'sometimes|nullable|string|max:60',
             'telephone' => 'sometimes|nullable|string|max:60', 'extension' => 'sometimes|nullable|string|max:20',
@@ -74,10 +75,14 @@ class HolderController extends Controller
     public function store(Request $request)
     {
         $data = $this->ownerData($request);
-        \Illuminate\Support\Facades\DB::transaction(function () use ($data) {
+        $holder = \Illuminate\Support\Facades\DB::transaction(function () use ($data) {
             $holder = Holder::create(collect($data)->except(['address', 'commercial_address', 'address_ids', 'removed_address_ids'])->all());
             $this->saveAddresses($holder, $data);
+            return $holder;
         });
+        if ($request->expectsJson()) {
+            return response()->json(['owner' => $holder, 'addresses' => AddressHolder::where('id_holder', $holder->id)->whereNull('removed_at')->orderBy('id')->get()], 201);
+        }
         return redirect()->route('index.holder')->with('success', 'Owner created successfully.');
     }
 

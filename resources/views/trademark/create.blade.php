@@ -318,7 +318,7 @@
                         <label class="tm-label" for="industrial_address">Estab.<br>Address</label>
                         <div class="tm-control">
                             <select class="form-control tm-select" name="industrial_address" id="industrial_address">
-                                <option value="">Seleccione Industrial / Commercial Address</option>
+                                <option value="">Select</option>
                             </select>
                         </div>
                     </div></div></div></section>

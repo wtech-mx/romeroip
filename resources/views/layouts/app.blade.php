@@ -168,6 +168,8 @@
   <script src="{{ asset('assets/js/argon-dashboard.min.js?v=2.0.4')}}"></script>
   <script src="{{ asset('assets/js/romero-sidebar.js') }}?v={{ filemtime(public_path('assets/js/romero-sidebar.js')) }}"></script>
   <script src="{{ asset('assets/js/romero-navigation.js') }}?v={{ filemtime(public_path('assets/js/romero-navigation.js')) }}"></script>
+  @include('holder._slide-over')
+  <script src="{{ asset('assets/js/owner-slide-over.js') }}?v={{ filemtime(public_path('assets/js/owner-slide-over.js')) }}"></script>
   @livewireScripts
 </body>
 

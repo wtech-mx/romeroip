@@ -49,7 +49,21 @@ class TrademarkFileTest extends TestCase
         Schema::create('users', function (Blueprint $table) { $table->id(); $table->string('name'); $table->string('email'); $table->timestamps(); });
         $migration = require database_path('migrations/2026_11_17_000001_extend_owners_and_profile.php');
         $migration->up();
-        Schema::table('holder', fn (Blueprint $table) => $table->string('telephone_secondary', 60)->nullable());
+        Schema::table('holder', function (Blueprint $table) { $table->string('telephone_secondary', 60)->nullable(); $table->string('contact_name')->nullable(); });
+    }
+
+    public function test_slide_over_uses_shared_owner_storage_and_returns_saved_addresses(): void
+    {
+        $this->extendOwnersAndProfile();
+        $response = $this->postJson(route('store.holder'), ['owner_type' => 'Company', 'company_name' => 'Drawer Company', 'contact_name' => 'Contact Person', 'telephone' => '111', 'telephone_secondary' => '222', 'country' => 'Mexico', 'address_ids' => [null, null], 'address' => ['Original address', 'Additional address'], 'commercial_address' => ['Commercial', 'Other commercial']]);
+        $response->assertCreated()->assertJsonPath('owner.contact_name', 'Contact Person')->assertJsonCount(2, 'addresses');
+        $id = $response->json('owner.id');
+        $this->assertDatabaseHas('holder', ['id' => $id, 'contact_name' => 'Contact Person', 'telephone_secondary' => '222']);
+        $this->get(route('edit.holder', $id))->assertOk()->assertSee('Contact Person');
+        $this->postJson(route('store.holder'), ['owner_type' => 'Individual', 'company_name' => 'Full Name', 'date_of_birth' => '1980-12-31', 'telephone_secondary' => '333'])->assertCreated()->assertJsonPath('owner.owner_type', 'Individual');
+        $this->postJson(route('store.holder'), ['company_name' => '', 'email' => 'invalid'])->assertUnprocessable()->assertJsonValidationErrors(['company_name', 'email']);
+        $this->assertDatabaseCount('holder', 2);
+        $this->assertDatabaseCount('address_holder', 2);
     }
 
     public function test_owner_company_and_individual_share_name_and_preserve_addresses_and_trademarks(): void
@@ -89,8 +103,8 @@ class TrademarkFileTest extends TestCase
         $this->assertDatabaseHas('address_holder', ['id' => $address->id, 'address' => 'Other address']);
         $response = $this->get(route('create.holder'))->assertOk();
         $doc = $this->document($response->getContent());
-        $this->assertSame('Company', $doc->query('//input[@name="owner_type" and @checked]')->item(0)->getAttribute('value'));
-        $this->assertSame(1, $doc->query('//input[@name="company_name"]')->length);
+        $this->assertSame('Company', $doc->query('//form[@id="owner-form"]//input[@name="owner_type" and @checked]')->item(0)->getAttribute('value'));
+        $this->assertSame(1, $doc->query('//input[@id="company_name"]')->length);
         $this->assertSame(250, $doc->query('//select[@id="country"]/option')->length);
         $this->assertSame(3, $doc->query('//section[contains(@class,"owner-section")]')->length);
         $this->assertSame(4, $doc->query('//*[contains(@class,"owner-contact-grid")]//input[not(@disabled)]')->length);
@@ -185,15 +199,16 @@ class TrademarkFileTest extends TestCase
     public function test_search_frosted_header_trial_is_scoped_and_can_be_disabled(): void
     {
         Trademarks::create(['trademark' => 'Scope Test']);
-        foreach (['index.trademarks','advance_search'] as $route) {
+        foreach (['index.trademarks','advance_search','create.trademarks'] as $route) {
             $doc = $this->document($this->get(route($route))->assertOk()->getContent());
             $this->assertSame(1, $doc->query('//nav[contains(@class,"legal-search-frosted")]')->length);
         }
-        foreach (['create.trademarks','create.holder','account.profile'] as $route) {
+        foreach (['create.holder','account.profile'] as $route) {
             $doc = $this->document($this->get(route($route))->assertOk()->getContent());
             $this->assertSame(0, $doc->query('//nav[contains(@class,"legal-search-frosted")]')->length);
         }
-        $this->get(route('show.trademarks', 1))->assertOk()->assertDontSee('legal-search-frosted');
+        $this->get(route('show.trademarks', 1))->assertOk()->assertSee('legal-search-frosted');
+        $this->get(route('edit.trademarks', 1))->assertOk()->assertSee('legal-search-frosted');
         config(['kept.search_frosted_header' => false]);
         $this->get(route('index.trademarks'))->assertOk()->assertDontSee('legal-search-frosted');
     }
@@ -404,7 +419,7 @@ class TrademarkFileTest extends TestCase
             $response->assertSee('O/Ref. 17035 – C/Ref. NBTMZC220499');
             $response->assertSee('Registered');
             $document = $this->document($response->getContent());
-            $this->assertSame(0, $document->query('//header//button | //header//a')->length);
+            $this->assertSame(0, $document->query('//main//header//button | //main//header//a')->length);
             $back = $document->query('//*[contains(@class,"tm-page-actions")]/a')->item(0);
             $this->assertSame(route('index.trademarks'), $back->getAttribute('href'));
         }
@@ -765,7 +780,7 @@ class TrademarkFileTest extends TestCase
         $response = $this->get(route('index.trademarks'))->assertOk();
         $doc = $this->document($response->getContent());
         $this->assertSame(1, $doc->query('//*[@data-global-search]')->length);
-        $this->assertSame(5, $doc->query('//*[contains(@class,"legal-new")]//li/a')->length);
+        $this->assertSame(5, $doc->query('//*[contains(@class,"legal-new")]//li/*[self::a or self::button]')->length);
         $this->assertSame(0, $doc->query('//form[@id="trademark-search-form"]//button[@type="submit"]')->length);
     }
 

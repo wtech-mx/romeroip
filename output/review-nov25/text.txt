@@ -1,0 +1,271 @@
+kept — Implementación de New Owner mediante Slide-over Panel
+1. Objetivo
+Actualmente, el menú + New del encabezado incluye la opción New Owner.
+Se solicita que, al seleccionar dicha opción, se abra un Right-side Slide-over Panel que se deslice desde el extremo derecho y se superponga a la pantalla actual, sin navegar a otra página.
+Este panel permitirá crear un Owner con las mismas capacidades de captura y almacenamiento que el formulario del módulo Owners, pero mediante una distribución más compacta.
+Utilizar la maqueta adjunta como referencia visual principal.
+2. Apariencia del panel
+Ancho aproximado de 420–460 px en escritorio, ajustable según el espacio disponible.
+No ocupar la mitad de la pantalla ni ampliar innecesariamente los campos.
+Altura máxima correspondiente al espacio vertical disponible.
+Superficie blanca ligeramente translúcida, con efecto frosted glass.
+Desenfoque suave del contenido que se encuentre detrás de la superficie.
+Esquinas redondeadas y sombra exterior discreta, siguiendo el estilo del menú desplegable de perfil existente en kept.
+Mantener la tipografía, los colores y los controles propios de kept.
+No colocar una tarjeta blanca adicional dentro de la cortinilla. Todos los campos deberán aparecer directamente sobre la superficie translúcida.
+No agregar encabezados de sección, divisores, tarjetas interiores ni otros elementos decorativos.
+3. Encabezado
+En la parte superior del panel:
+New Owner
+A la derecha, colocar un botón circular de cierre ×, consistente con los controles existentes en kept.
+El encabezado deberá mantenerse visible cuando se desplace el contenido del formulario.
+4. Distribución de los campos
+Respetar exactamente el siguiente orden.
+Owner Type
+Selector:
+Company | Individual
+Company seleccionado de forma predeterminada.
+Company Name
+Un campo de texto que ocupe todo el ancho útil del formulario.
+Country | Tax No.
+Dos campos en una sola fila, de igual ancho:
+Country: selector que reutilice el catálogo existente de países y territorios.
+Tax No.: campo de texto para identificación fiscal.
+Contact Name
+Un campo de texto de ancho completo.
+Este campo deberá incorporarse al registro del Owner y mantenerse disponible para consulta y edición posterior desde el módulo Owners.
+Telephone | Telephone
+Dos campos independientes en una misma fila, de igual ancho.
+Ambos deberán identificarse como Telephone, sin numeración visible.
+Mobile | Email
+Dos campos en una misma fila, de igual ancho.
+Address
+Un área de texto libre de ancho completo, con altura compacta.
+No dividir el domicilio en calle, número, ciudad, código postal u otros campos.
+Industrial / Commercial Address
+Una segunda área de texto libre, del mismo ancho y altura que Address.
++ Address
+Debajo de los domicilios, conservar el botón + Address, con su diseño de cápsula.
+Al utilizarlo, deberá agregarse un domicilio adicional independiente.
+Cada domicilio adicional contará con un botón circular negro y una × blanca, ligeramente más pequeño que el control utilizado para eliminar imágenes en kept.
+Permitir agregar varios domicilios.
+Permitir retirar los domicilios adicionales no guardados.
+Solicitar confirmación antes de eliminar un domicilio adicional previamente guardado.
+No eliminar los campos originales Address e Industrial / Commercial Address.
+Conservar la información de los demás domicilios.
+5. Comportamiento para Individual
+Al seleccionar Individual, el formulario deberá cambiar dinámicamente para mostrar los campos correspondientes a una persona física.
+Conservar los campos ya definidos para Individual:
+Full Name.
+CURP.
+RFC.
+Sex.
+Date of Birth.
+Place of Birth.
+Country.
+Los campos de contacto y domicilio deberán seguir disponibles.
+No sustituir Full Name por campos separados de nombre y apellidos.
+La distribución específica de Individual dentro de la cortinilla podrá ajustarse posteriormente, sin modificar la versión Company aprobada.
+6. Botones inferiores
+En el extremo inferior derecho:
+Cancel | Save
+Cancel: cápsula blanca con borde gris claro.
+Save: cápsula negra con texto blanco.
+Mantener ambos botones compactos y alineados horizontalmente.
+No dejar un espacio vacío excesivo debajo de ellos.
+Mantenerlos accesibles cuando el contenido requiera desplazamiento vertical.
+Save deberá utilizar el mismo proceso de creación y almacenamiento que el módulo Owners.
+No crear registros provisionales ni una base de datos independiente para la cortinilla.
+7. Desplazamiento y animación
+Apertura
+Deslizar el panel desde la derecha hacia la izquierda.
+Aplicar una transición suave de aproximadamente 200–250 ms.
+Superponerlo al contenido actual sin desplazar ni redimensionar la página.
+Scroll independiente
+El formulario tendrá desplazamiento vertical propio cuando su contenido exceda la altura disponible.
+El encabezado New Owner y los botones Cancel / Save deberán permanecer accesibles.
+La página de fondo no deberá desplazarse mientras el panel esté abierto.
+Evitar barras de desplazamiento innecesariamente gruesas.
+Cierre
+Permitir cerrar mediante:
+El botón ×.
+Cancel.
+La tecla Escape.
+Si existen cambios sin guardar, solicitar confirmación antes de descartarlos.
+Al cerrar, regresar exactamente a la pantalla y posición desde las que se abrió el panel.
+8. Integración con Owners
+La cortinilla deberá trabajar con la misma información y funcionalidades del módulo Owners.
+Los Owners creados mediante New Owner aparecerán inmediatamente en el directorio Owners.
+Los registros deberán conservar todas sus relaciones y datos.
+Los campos compartidos deberán utilizar las mismas reglas de almacenamiento y validación.
+No duplicar registros ni crear una estructura de datos independiente.
+Conservar la información existente durante cualquier modificación del formulario.
+Cuando New Owner se utilice desde un formulario que permita seleccionar un titular, el nuevo registro deberá poder seleccionarse automáticamente después de guardarse, sin perder los datos que estuvieran capturados en dicho formulario.
+9. Alcance
+Implementar inicialmente la cortinilla New Owner — Company, conforme a la maqueta aprobada.
+No modificar el diseño del formulario completo del módulo Owners.
+No modificar el menú + New, salvo el comportamiento de su opción New Owner.
+No alterar las demás opciones del menú, el encabezado, el sidebar ni las funcionalidades de otros módulos.
+10. Referencia visual
+[INSERTAR AQUÍ LA ÚLTIMA MAQUETA APROBADA DE NEW OWNER — SLIDE-OVER PANEL]
+La referencia corresponde a la imagen que muestra:
+Panel translúcido directamente sobre el fondo.
+Ausencia de tarjeta interior.
+Campos compactos.
+Country y Tax No. en una misma fila.
+Contact Name.
+Dos campos Telephone.
+Mobile y Email.
+Domicilios de texto libre.
+Botón + Address.
+Cancel y Save.
+Barra de desplazamiento independiente.
+Objetivo final: permitir la creación completa de un Owner mediante una cortinilla compacta, elegante y funcional, sin interrumpir el trabajo que se esté realizando en kept.
+
+kept — New Owner / Individual
+Instrucciones de diseño e implementación
+1. Objetivo
+Implementar el formulario New Owner — Individual dentro de la misma cortinilla lateral (right-side slide-over panel) utilizada para New Owner — Company.
+No se debe crear una cortinilla nueva ni modificar el diseño aprobado.
+Company e Individual compartirán el mismo componente visual. Únicamente cambiarán los campos que corresponden a cada tipo de titular.
+2. Diseño visual
+Utilizar como referencia la última maqueta de New Owner — Individual.
+Mantener exactamente las características visuales aprobadas para Company:
+Cortinilla que se desliza desde el extremo derecho.
+Ancho compacto, aproximadamente 420–460 px en escritorio.
+Superficie blanca translúcida con efecto frosted glass.
+Esquinas redondeadas y sombra exterior suave.
+Sin tarjetas blancas interiores.
+Sin encabezados de sección ni divisores adicionales.
+Misma tipografía, tamaños, alineaciones y separación entre campos.
+Inputs compactos, sin aumentar artificialmente su altura o anchura.
+Barra de desplazamiento vertical independiente.
+Sin espacio inferior innecesario.
+Importante: la incorporación de más campos en Individual no debe provocar que la cortinilla se ensanche, que los inputs aumenten de tamaño ni que se alteren las proporciones del formulario.
+3. Encabezado
+Mantener:
+New Owner
+En el extremo superior derecho, el botón circular de cierre ×.
+Debajo del encabezado:
+Owner Type
+Opciones:
+Company
+Individual
+Al seleccionar Individual, mostrar inmediatamente el formulario correspondiente, sin navegar a otra página.
+4. Campos y distribución de Individual
+Respetar estrictamente el siguiente orden y alineación.
+Fila 1 — Ancho completo
+Full Name
+Campo de texto de ancho completo.
+No dividir el nombre en First Name, Middle Name o Last Name.
+Fila 2 — Dos columnas iguales
+Izquierda
+Derecha
+Sex
+Country
+Sex deberá utilizar un selector.
+Country deberá utilizar el catálogo de países existente en kept.
+Fila 3 — Dos columnas iguales
+Izquierda
+Derecha
+Birth Place
+Birth Date
+Birth Place: campo de texto libre.
+Birth Date: campo de fecha con formato visual DD/MM/YYYY y selector de calendario.
+Fila 4 — Dos columnas iguales
+Izquierda
+Derecha
+CURP
+Tax No.
+Ambos serán campos de texto.
+Utilizar Tax No. como etiqueta visible, manteniendo la compatibilidad con los datos fiscales existentes.
+Fila 5 — Dos columnas iguales
+Izquierda
+Derecha
+Telephone
+Telephone
+Dos campos independientes, sin numeración visible.
+Fila 6 — Dos columnas iguales
+Izquierda
+Derecha
+Mobile
+Email
+Mantener el mismo ancho y altura que los campos de las filas anteriores.
+5. Domicilios
+Debajo de Mobile y Email, colocar los siguientes campos de ancho completo.
+Address
+Área de texto libre, compacta y de varias líneas.
+Industrial / Commercial Address
+Segunda área de texto libre, con las mismas dimensiones que Address.
+No dividir los domicilios en calle, número, ciudad, estado o código postal.
+Debajo, colocar:
++ Address
+Este botón permitirá agregar domicilios adicionales, utilizando el mismo comportamiento que en Company.
+Cada domicilio adicional deberá poder eliminarse mediante el control circular negro con una × blanca que ya definimos.
+No permitir eliminar los dos campos originales.
+6. Botones inferiores
+En la parte inferior derecha de la cortinilla:
+Cancel | Save
+Cancel: cápsula clara con borde sutil.
+Save: cápsula negra con texto blanco.
+Conservar las mismas dimensiones que en Company.
+Mantener ambos botones accesibles durante el desplazamiento vertical.
+Evitar márgenes inferiores excesivos.
+7. Desplazamiento vertical
+Individual contiene más campos que Company, por lo que es especialmente importante conservar el desplazamiento independiente.
+La cortinilla deberá mantener su ancho.
+El contenido se desplazará verticalmente dentro del panel.
+La página de fondo permanecerá en su posición.
+El encabezado y las acciones inferiores deberán permanecer accesibles.
+No aumentar la altura de los inputs para ocupar el espacio disponible.
+No reducir artificialmente los espacios entre campos hasta comprometer la legibilidad.
+8. Campos exclusivos de Company e Individual
+Company
+Conservar su formulario previamente aprobado, incluyendo:
+Company Name.
+Country.
+Tax No.
+Contact Name.
+Telephone.
+Telephone.
+Mobile.
+Email.
+Address.
+Industrial / Commercial Address.
+
+       + Address.
+
+Individual
+Utilizar exclusivamente los campos definidos en los apartados anteriores.
+No incluir Contact Name en Individual.
+No modificar el formulario Company como consecuencia de esta implementación.
+9. Funcionalidad e integración
+La cortinilla Individual deberá utilizar el mismo sistema de almacenamiento del módulo Owners.
+Guardar el registro como Owner de tipo Individual.
+Hacerlo disponible inmediatamente en el directorio Owners.
+Permitir su consulta y edición posterior desde el módulo completo.
+Mantener las relaciones con los expedientes correspondientes.
+Utilizar las mismas reglas de validación y almacenamiento del formulario completo.
+No crear una base de datos ni registros independientes para la cortinilla.
+Al alternar entre Company e Individual, deberán mostrarse únicamente los campos del tipo seleccionado. Los valores de campos exclusivos del otro tipo no deberán guardarse accidentalmente.
+10. Comportamiento de cierre
+Mantener el mismo comportamiento de Company:
+Cierre mediante ×, Cancel o Escape.
+Confirmación antes de descartar cambios no guardados.
+Al cerrar, conservar la pantalla y la posición de desplazamiento originales.
+Transición lateral suave, sin desplazar el contenido de fondo.
+11. Referencias visuales
+
+
+Esta imagen será la referencia principal para la distribución y el orden de los campos.
+
+Esta segunda imagen servirá para verificar la consistencia visual entre ambos formularios.
+12. Alcance de los cambios
+Implementar únicamente el formulario Individual dentro de la cortinilla New Owner existente.
+No modificar:
+El diseño aprobado de Company.
+El formulario completo de Owners.
+El encabezado general de kept.
+El menú + New, excepto su funcionamiento ya definido.
+Los demás módulos del sistema.
+Resultado esperado: Company e Individual deberán parecer dos variantes del mismo formulario compacto y elegante, con idénticas proporciones, acabado visual y comportamiento, pero con los campos propios de cada tipo de titular.

@@ -252,7 +252,7 @@
             'title' => 'Owner',
             'items' => [
                 $field(__('messages.holder'), optional($trademark->Holder)->company_name),
-                $field(__('messages.industrial_address'), $trademark->industrial_address, false, true),
+                $field('Estab. Address', $trademark->industrial_address, false, true),
                 $field(__('messages.address'), optional($trademark->AddressHolder)->address, false, true),
             ],
         ],
