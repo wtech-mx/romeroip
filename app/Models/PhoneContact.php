@@ -13,5 +13,5 @@ class PhoneContact extends Model
     protected $table = 'phone_clients';
     protected $fillable = ['id_clients',
                             'phone',
-                            'fax'];
+                            'fax', 'telephone_secondary', 'mobile', 'removed_at'];
 }

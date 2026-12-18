@@ -4,16 +4,17 @@
     $isFileSearch = Route::is('show.trademarks', 'edit.trademarks', 'create.trademarks');
     $isFileEdit = Route::is('edit.trademarks');
     $signedUser = Auth::user();
+    $module = $isTrademarkModule ? 'Trademarks' : (Request::is('clients*') ? 'Clients' : (Request::is('holder*') ? 'Owners' : null));
+    $moduleRoute = $isTrademarkModule ? 'index.trademarks' : (Request::is('clients*') ? 'index.clients' : 'index.holder');
+    $activePage = Route::is('account.settings') ? 'Account Settings' : (Route::is('account.profile') ? 'My Profile' : (Request::is('*/create') ? 'New '.($module === 'Clients' ? 'Client' : ($module === 'Owners' ? 'Owner' : 'Trademark')) : (Request::is('*/edit/*') ? 'Edit' : ($module ? 'Search' : trim($__env->yieldContent('page_actuality', 'Dashboard'))))));
 @endphp
 <nav aria-label="Main navigation" class="legal-navbar legal-topbar legal-topbar-global {{ $isTrademarkModule && config('kept.search_frosted_header') ? 'legal-search-frosted' : '' }}" id="navbarBlur">
     <div class="legal-topbar-left">
         <button type="button" class="legal-menu-toggle legal-control-feedback" id="legalMobileSidebarToggle" data-sidebar-toggle aria-label="Toggle sidebar" aria-controls="sidenav-main" aria-expanded="true"><i class="bi bi-list" aria-hidden="true"></i></button>
         <nav aria-label="Breadcrumb"><ol class="legal-breadcrumb">
-            <li><a href="{{ $isTrademarkModule ? route('index.trademarks') : route('dashboard') }}">{{ $isTrademarkModule ? 'Trademarks' : 'Dashboard' }}</a></li>
-            @if($isOpenFile)
-            <li>@if($isFileEdit)<a href="{{ route('show.trademarks', $trademark->id) }}" data-breadcrumb-reference>File {{ $trademark->our_ref ?: '—' }}</a>@else<span data-breadcrumb-reference>File {{ $trademark->our_ref ?: '—' }}</span>@endif</li>
-            @if($isFileEdit)<li aria-current="page">Edit</li>@endif
-            @elseif(Route::is('create.trademarks'))<li aria-current="page">New Trademark</li>@endif
+            @if($module)<li><a href="{{ route($moduleRoute) }}">{{ $module }}</a></li>@endif
+            @if($isOpenFile)<li>@if($isFileEdit)<a href="{{ route('show.trademarks', $trademark->id) }}" data-breadcrumb-reference>File {{ $trademark->our_ref ?: '—' }}</a>@else<span data-breadcrumb-reference>File {{ $trademark->our_ref ?: '—' }}</span>@endif</li>@endif
+            <li aria-current="page"><span>{{ $activePage }}</span></li>
         </ol></nav>
     </div>
     <div class="legal-header-tools">
@@ -23,12 +24,15 @@
         <button type="button" data-global-clear aria-label="Clear search"><i class="bi bi-x" aria-hidden="true"></i></button>
         <span class="legal-global-status" role="status" aria-live="polite" hidden></span>
     </form>
+    @if(Route::is('index.trademarks','advance_search','index.clients','advance_search.clients'))
+    <button type="button" class="legal-filter-button legal-control-feedback" data-search-filters aria-label="Search Filters" title="Search Filters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></button>
+    @endif
     <div class="dropdown legal-new">
-        <button class="legal-new-button legal-control-feedback" type="button" data-bs-toggle="dropdown" aria-expanded="false">+ New <span class="legal-chevron" aria-hidden="true"></span></button>
+        <button class="legal-new-button legal-control-feedback" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="New" title="New"><span class="legal-new-plus" aria-hidden="true">+</span></button>
         <ul class="dropdown-menu dropdown-menu-end legal-menu-glass">
             <li><a class="dropdown-item" href="{{ route('create.trademarks') }}">New Trademark</a></li>
             <li><button class="dropdown-item" type="button" data-new-owner>New Owner</button></li>
-            <li><a class="dropdown-item" href="{{ route('create.clients') }}">New Client</a></li>
+            <li><button class="dropdown-item" type="button" data-new-client>New Client</button></li>
             <li><a class="dropdown-item" href="{{ route('tasks.create') }}">New Task</a></li>
             <li><a class="dropdown-item" href="{{ route('events.create') }}">New Event</a></li>
         </ul>

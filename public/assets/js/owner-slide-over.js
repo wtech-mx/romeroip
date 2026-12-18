@@ -4,6 +4,7 @@
     if (!dialog) return;
     const form = dialog.querySelector('form'), addresses = form.querySelector('[data-drawer-addresses]');
     const birth = form.elements.date_of_birth, displayBirth = document.getElementById('drawer-date_of_birth');
+    let editingId = null;
     let baseline = '', opener, closing = false, busy = false, previousOverflow = '';
     const snapshot = () => JSON.stringify([...new FormData(form)]) + displayBirth.value;
     function syncType() {
@@ -17,9 +18,22 @@
         name.querySelector('label').textContent = individual ? 'Full Name' : 'Company Name';
         name.querySelector('input').placeholder = individual ? 'Full name' : 'Company name';
     }
-    function addAddress() { addresses.append(document.getElementById('drawer-address-template').content.cloneNode(true)); }
+    function addAddress(data = {}) {
+        addresses.append(document.getElementById('drawer-address-template').content.cloneNode(true));
+        const row=addresses.lastElementChild; row.querySelector('[name="address[]"]').value=data.address||'';row.querySelector('[name="commercial_address[]"]').value=data.commercial_address||'';row.querySelector('[name="address_ids[]"]').value=data.id||'';
+    }
+    form.elements.company_name.addEventListener('input',()=>{dialog.querySelector('h2').textContent=form.elements.company_name.value.trim()||'New Owner';});
+    window.KeptPartySearch(form, async id => {
+        if(snapshot()!==baseline&&!confirm('Discard unsaved Owner changes?')) return;
+        const response=await fetch(form.dataset.dataBase+'/'+id,{headers:{Accept:'application/json'}});if(!response.ok) throw new Error('Unable to load Owner.');
+        const data=await response.json(); reset();editingId=data.owner.id;
+        Object.entries(data.owner).forEach(([key,value])=>{const e=form.elements[key];if(e&&e.type!=='file'){if(e.tagName==='SELECT'&&value&&!Array.from(e.options).some(o=>o.value===String(value)))e.add(new Option(value,value));e.value=value??'';}});
+        displayBirth.value=birth.value?birth.value.split('-').reverse().join('/'):''; syncType();
+        addresses.replaceChildren();(data.addresses.length?data.addresses:[{}]).forEach(addAddress);
+        dialog.querySelector('h2').textContent=data.owner.company_name||'New Owner'; baseline=snapshot();
+    });
     function reset() {
-        form.reset(); addresses.replaceChildren(); addAddress(); syncType();
+        form.reset(); displayBirth.setCustomValidity(''); editingId=null; form.querySelectorAll('[name="removed_address_ids[]"]').forEach(e=>e.remove()); dialog.querySelector('h2').textContent='New Owner'; form.querySelector('[data-party-matches]').hidden=true; addresses.replaceChildren(); addAddress(); syncType();
         form.querySelectorAll('[data-error-for]').forEach(node => { node.textContent = ''; });
         form.querySelector('[data-owner-error]').hidden = true;
         baseline = snapshot();
@@ -32,7 +46,7 @@
     document.addEventListener('click', event => {
         const trigger = event.target.closest('[data-new-owner]');
         if (!trigger) return;
-        event.preventDefault(); opener = trigger; reset();
+        event.preventDefault(); opener = trigger.closest('.dropdown')?.querySelector('[data-bs-toggle="dropdown"]') || trigger; reset();
         previousOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
         dialog.showModal(); requestAnimationFrame(() => dialog.classList.add('is-open'));
         form.querySelector('[name="company_name"]').focus({ preventScroll: true });
@@ -40,7 +54,11 @@
     dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
     form.querySelectorAll('[data-close-owner]').forEach(button => button.addEventListener('click', () => close()));
     form.querySelector('[data-add-owner-address]').addEventListener('click', () => { addAddress(); addresses.lastElementChild.querySelector('textarea').focus(); });
-    addresses.addEventListener('click', event => { const button = event.target.closest('[data-remove-owner-address]'); if (button && button.closest('.drawer-address') !== addresses.firstElementChild) button.closest('.drawer-address').remove(); });
+    addresses.addEventListener('click', event => { const button = event.target.closest('[data-remove-owner-address]'); if (button && button.closest('.drawer-address') !== addresses.firstElementChild) {
+        const row=button.closest('.drawer-address'),id=row.querySelector('[name="address_ids[]"]').value;
+        if(id&&!confirm('Remove this additional address? Historical records will be preserved.'))return;
+        if(id){const input=document.createElement('input');input.type='hidden';input.name='removed_address_ids[]';input.value=id;form.append(input);}row.remove();
+    } });
     form.querySelectorAll('[name="owner_type"]').forEach(radio => radio.addEventListener('change', syncType));
     birth.addEventListener('change', () => { displayBirth.value = birth.value ? birth.value.split('-').reverse().join('/') : ''; displayBirth.setCustomValidity(''); });
     displayBirth.addEventListener('input', () => {
@@ -57,7 +75,8 @@
         const error = form.querySelector('[data-owner-error]'); error.hidden = true;
         form.querySelectorAll('[data-error-for]').forEach(node => { node.textContent = ''; });
         try {
-            const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+            const payload=new FormData(form);if(editingId)payload.set('_method','PATCH');
+            const response = await fetch(editingId?form.dataset.updateBase+'/'+editingId:form.action, { method: 'POST', body: payload, headers: { Accept: 'application/json' } });
             const data = await response.json();
             if (!response.ok) {
                 Object.entries(data.errors || {}).forEach(([key, messages]) => { const target = form.querySelector(`[data-error-for="${key}"]`); if (target) target.textContent = messages.join(' '); });
@@ -81,7 +100,7 @@
             }
             window.dispatchEvent(new CustomEvent('owner:created', { detail: data }));
             const directory = document.querySelector('[data-owner-directory]');
-            if (directory) {
+            if (directory && !editingId) {
                 const row = document.createElement('tr'); row.className = 'text-center';
                 [data.owner.id, data.owner.company_name, data.owner.country || '', data.owner.notas || ''].forEach(value => { const cell = row.insertCell(); cell.textContent = value; });
                 const link = document.createElement('a'); link.className = 'dropdown-item'; link.textContent = 'Edit'; link.href = directory.dataset.editBase + '/' + data.owner.id; row.insertCell().append(link);

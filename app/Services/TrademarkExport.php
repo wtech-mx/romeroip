@@ -31,12 +31,13 @@ class TrademarkExport
         try {
             match ($format) {
                 'xlsx' => $this->xlsx($path, $records, $columns, $rows, $template),
+                'txt' => $this->txt($path, $headers, $rows),
                 'csv' => $this->csv($path, $headers, $rows),
                 'docx' => $this->docx($path, $headers, $rows),
                 'pdf' => $this->pdf($path, $headers, $rows),
             };
         } catch (\Throwable $error) { @unlink($path); throw $error; }
-        $mime = ['xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'csv' => 'text/csv; charset=UTF-8',
+        $mime = ['txt' => 'text/plain; charset=UTF-8', 'xlsx' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'csv' => 'text/csv; charset=UTF-8',
             'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'pdf' => 'application/pdf'][$format];
         return response()->download($path, 'trademarks.'.$format, ['Content-Type' => $mime])->deleteFileAfterSend(true);
     }
@@ -85,6 +86,16 @@ class TrademarkExport
         $sheet->getPageSetup()->setRowsToRepeatAtTopByStartAndEnd(1, 1);
         (new \PhpOffice\PhpSpreadsheet\Writer\Xlsx($book))->save($path);
         $book->disconnectWorksheets();
+    }
+
+    private function txt(string $path, array $headers, array $rows): void {
+        $file = fopen($path, 'wb');
+        foreach ($rows as $i => $row) {
+            fwrite($file, 'Record '.($i + 1)."\r\n");
+            foreach ($headers as $j => $label) fwrite($file, $label.': '.($row[$j] ?? '')."\r\n");
+            fwrite($file, "\r\n");
+        }
+        fclose($file);
     }
 
     private function csv(string $path, array $headers, array $rows): void

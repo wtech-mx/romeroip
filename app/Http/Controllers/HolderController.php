@@ -10,6 +10,13 @@ use Session;
 class HolderController extends Controller
 {
 
+    public function lookup(Request $request) {
+        $q = $request->validate(['q'=>'required|string|max:255'])['q'];
+        return response()->json(Holder::where('company_name','like','%'.$q.'%')->orderBy('company_name')->limit(20)->get(['id','company_name','owner_type']));
+    }
+    public function data($id) {
+        return response()->json(['owner'=>Holder::findOrFail($id), 'addresses'=>AddressHolder::where('id_holder',$id)->whereNull('removed_at')->orderBy('id')->get()]);
+    }
     public function index()
     {
         $holder = Holder::get();
@@ -103,6 +110,7 @@ class HolderController extends Controller
             $holder->update(collect($data)->except(['address', 'commercial_address', 'address_ids', 'removed_address_ids'])->all());
             $this->saveAddresses($holder, $data);
         });
+        if ($request->expectsJson()) return $this->data($id);
         return redirect()->route('index.holder')->with('success', 'Owner updated successfully.');
     }
 

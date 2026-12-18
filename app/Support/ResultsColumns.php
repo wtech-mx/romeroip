@@ -20,7 +20,7 @@ class ResultsColumns
             'previous_declaration' => ['label' => 'Last Declaration of Use', 'width' => 170, 'type' => 'date', 'field' => 'last_declaration'],
             'previous_renewal' => ['label' => 'Last Renewal', 'width' => 130, 'type' => 'date', 'field' => 'last_renewal'],
             'owner' => ['label' => 'Owner', 'width' => 220],
-            'owner_address' => ['label' => 'Owner Address', 'width' => 240],
+            'owner_address' => ['label' => 'Estab. Address', 'width' => 240],
             'client' => ['label' => 'Client', 'width' => 220],
             'client_address' => ['label' => 'Client Address', 'width' => 240],
             'client_ref' => ['label' => 'Client Ref.', 'width' => 140, 'type' => 'number'],

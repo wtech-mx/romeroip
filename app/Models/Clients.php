@@ -16,7 +16,7 @@ class Clients extends Model
         'vat_no',
         'country',
         'notes',
-        'web_page'
+        'web_page', 'email', 'client_type', 'sex', 'date_of_birth', 'place_of_birth', 'curp'
     ];
 
     public function ContactClient()

@@ -5,7 +5,7 @@
     <div class="card-header pb-0">
         <div class="d-lg-flex">
             <div>
-                <h5 class="mb-0">Results</h5>
+                <h5 class="mb-0">Search Results</h5>
                 <p class="text-sm tm-results-subtitle mb-0">Use global search or advanced filters to find specific trademark records.</p>
             </div>
 
@@ -14,8 +14,9 @@
                 <div class="dropdown">
                     <button class="btn tm-export-button" data-results-export type="button" data-bs-toggle="dropdown" aria-expanded="false" @disabled(!isset($trademarks) || $trademarks->isEmpty())>Export <span class="legal-chevron" aria-hidden="true"></span></button>
                     <ul class="dropdown-menu dropdown-menu-end tm-export-menu">
-                        @foreach(['xlsx' => 'Excel (.xlsx)', 'docx' => 'Word (.docx)', 'pdf' => 'PDF (.pdf)', 'csv' => 'CSV (.csv)', 'template' => 'Custom Template'] as $format => $label)
-                        <li><button type="button" class="dropdown-item" data-export-format="{{ $format }}">@if($format === 'template')<i class="bi bi-file-earmark-text" aria-hidden="true"></i> @endif{{ $label }}</button></li>
+                        @foreach(['xlsx' => 'Excel (.xlsx)', 'docx' => 'Word (.docx)', 'pdf' => 'PDF (.pdf)', 'csv' => 'CSV (.csv)', 'txt' => 'TXT (.txt)', 'template' => 'Custom Template'] as $format => $label)
+                        @if($format === 'template')<li role="separator"><hr class="tm-export-divider"></li>@endif
+                        <li><button type="button" class="dropdown-item" data-export-format="{{ $format }}">@include('trademark._export-icon', ['format' => $format]) {{ $label }}</button></li>
                         @endforeach
                     </ul>
                 </div>

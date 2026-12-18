@@ -43,6 +43,7 @@
             <button class="btn btn-primary mt-3" type="submit">Save</button>
         </form>
         @if($editing)
+        @include('account._appearance')
         <section class="mt-4"><h2 class="h5">Results preferences</h2>
             @include('trademark._column-preferences')
         </section>

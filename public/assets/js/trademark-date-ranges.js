@@ -116,12 +116,9 @@
         const invalid = controls.find(control => !commit(control));
         if (invalid) {
             event.preventDefault(); event.stopImmediatePropagation();
-            const filters = document.getElementById('tm-advanced-toggle');
-            const revealError = () => { invalid.display.focus(); invalid.display.reportValidity(); };
-            if (filters.getAttribute('aria-expanded') === 'false') {
-                document.getElementById('advancedSearch').addEventListener('shown.bs.collapse', revealError, { once: true });
-                filters.click();
-            } else revealError();
+            const drawer = document.getElementById('search-filters-drawer');
+            if (drawer && !drawer.open) window.KeptDrawer.open(drawer);
+            invalid.display.focus(); invalid.display.reportValidity();
         }
     }, true);
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -5,6 +5,10 @@
     const desktop = window.matchMedia('(min-width: 1200px)');
     let collapsed = false;
     try { collapsed = localStorage.getItem('romero-sidebar-collapsed') === 'true'; } catch (_) {}
+    function measureTopArea() {
+        const image = [...sidebar.querySelectorAll('.navbar-brand img')].find(e => e.getBoundingClientRect().height > 0);
+        if (image) sidebar.style.setProperty('--sidebar-toggle-area', Math.max(0, image.getBoundingClientRect().top - sidebar.getBoundingClientRect().top) + 'px');
+    }
     function render() {
         document.body.classList.toggle('legal-sidebar-collapsed', desktop.matches && collapsed);
         const expanded = desktop.matches ? !collapsed : document.body.classList.contains('legal-sidebar-open');
@@ -12,6 +16,7 @@
             button.setAttribute('aria-expanded', String(expanded));
             button.setAttribute('aria-label', expanded ? 'Collapse sidebar' : 'Expand sidebar');
         });
+        requestAnimationFrame(measureTopArea);
         sidebar.querySelectorAll('.legal-submenu a, .legal-submenu-items a').forEach(link => {
             if (desktop.matches && collapsed) link.setAttribute('tabindex', '-1');
             else link.removeAttribute('tabindex');
@@ -38,5 +43,8 @@
         if (event.key === 'Escape') { document.body.classList.remove('legal-sidebar-open'); render(); }
     });
     desktop.addEventListener('change', render);
+    const header = sidebar.querySelector('.sidenav-header');
+    if (header) new ResizeObserver(measureTopArea).observe(header);
+    window.addEventListener('load', measureTopArea);
     render();
 })();

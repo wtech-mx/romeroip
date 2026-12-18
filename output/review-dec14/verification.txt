@@ -1,0 +1,28 @@
+Revision del documento 14-12-2026 - implementacion local
+
+Validacion automatica:
+- PHPUnit TrademarkFileTest: 55 pruebas, 827 assertions, sin fallos.
+- Node: 9 pruebas de columnas, fechas y rangos, sin fallos.
+- Sintaxis JavaScript revisada; git diff --check sin errores.
+
+Revision en Opera, con base SQLite aislada y datos ficticios:
+- Encabezado y Search Results alineados: mismos extremos izquierdo/derecho.
+- Mismos extremos al contraer el sidebar (112 px en ambos).
+- Our Ref.: centro del titulo 494.793762 px; centro del dato 494.793756 px.
+- Enter vacio: 125 resultados ficticios, 50 por pagina.
+- Search Filters: dos columnas; Apply Registered devuelve 63 resultados y cierra.
+- Cerrar sin aplicar descarta el Department pendiente; reabrir conserva Registered aplicado.
+- Selector de rangos abre sobre la cortinilla sin perder sus valores.
+- New Owner: busca y carga registro existente, nombre, contacto y domicilios; titulo actualizado.
+- New Client: carga cliente, telefonos, domicilios y contactos; guardado desde cortinilla comprobado.
+- Formulario completo Client Individual: orden correcto, Contact oculto y fecha DD/MM/YYYY.
+- Appearance: Dark Mode y sliders se actualizan inmediatamente; preferencias se validan por usuario.
+- Configuracion de columnas: textos sin desbordamiento en escritorio y pantalla de 390 px.
+- Vista movil: ancho del documento 376 px para viewport 390 px; sidebar cerrado fuera de pantalla.
+- Descarga TXT de seleccion: trademarks.txt, 385 bytes, QA Trademark 1 / Our Ref. 13001.
+
+Migraciones aplicadas solamente en la base local:
+2026_12_17_000001_extend_clients_and_user_appearance.php
+2026_12_17_000002_expand_client_address_capacity.php
+
+No se guardaron cambios en expedientes reales. El servidor temporal de revision fue detenido.

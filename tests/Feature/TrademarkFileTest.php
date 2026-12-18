@@ -52,6 +52,69 @@ class TrademarkFileTest extends TestCase
         Schema::table('holder', function (Blueprint $table) { $table->string('telephone_secondary', 60)->nullable(); $table->string('contact_name')->nullable(); });
     }
 
+    private function extendClientsAndAppearance(): void {
+        $this->extendOwnersAndProfile();
+        Schema::table('clients', function(Blueprint $t){ foreach(['vat_no','country','web_page','email','notes'] as $field)$t->text($field)->nullable(); });
+        Schema::table('contact_clients', function(Blueprint $t){$t->string('short_name')->nullable();$t->string('position')->nullable();});
+        Schema::create('phone_clients', function(Blueprint $t){$t->id();$t->integer('id_clients');$t->string('phone')->nullable();$t->string('fax')->nullable();});
+        $migration=require database_path('migrations/2026_12_17_000001_extend_clients_and_user_appearance.php');$migration->up();
+        Schema::table('users',fn(Blueprint $t)=>$t->json('results_columns')->nullable());
+    }
+    public function test_client_drawer_updates_rows_in_place_and_archives_only_selected_contact(): void {
+        $this->extendClientsAndAppearance();
+        $data=['client_type'=>'Company','company_name'=>'Client Example','country'=>'Mexico','vat_no'=>'TAX01','email'=>'company@example.test',
+            'phones'=>[['phone'=>'111','telephone_secondary'=>'222','mobile'=>'333','fax'=>null]],
+            'addresses'=>[['address'=>'Original address','billing_address'=>'Billing address'],['address'=>'Additional','billing_address'=>'Additional billing']],
+            'contacts'=>[['name'=>'Contact One','email'=>'person@example.test','telephone'=>'444'],['name'=>'Contact Two','fax'=>null]]];
+        $created=$this->postJson(route('store.clients'),$data)->assertCreated()->assertJsonPath('client.company_name','Client Example');
+        $saved=$created->json();$id=$saved['client']['id'];$contactId=$saved['contacts'][0]['id'];$addressId=$saved['addresses'][0]['id'];
+        $mark=Trademarks::create(['id_client'=>$id,'id_contact'=>$contactId,'id_address'=>$addressId,'trademark'=>'Historical link']);
+        $update=$data;$update['company_name']='Updated Client';$update['phones']=$saved['phones'];$update['addresses']=$saved['addresses'];$update['contacts']=[$saved['contacts'][1]];$update['removed_contacts']=[$contactId];
+        $this->patchJson(route('update.clients',$id),$update)->assertOk()->assertJsonCount(1,'contacts');
+        $this->assertDatabaseCount('clients',1);$this->assertDatabaseCount('phone_clients',1);$this->assertDatabaseCount('adress_clients',2);$this->assertDatabaseCount('contact_clients',2);
+        $this->assertDatabaseHas('contact_clients',['id'=>$contactId,'email'=>'person@example.test']);$this->assertNotNull(DB::table('contact_clients')->where('id',$contactId)->value('removed_at'));
+        $this->assertSame((string)$contactId,(string)$mark->fresh()->id_contact);
+        $other=\App\Models\Clients::create(['company_name'=>'Other','client_type'=>'Company']);
+        $this->patchJson(route('update.clients',$other->id),['client_type'=>'Company','company_name'=>'Cannot steal','addresses'=>[['id'=>$addressId,'address'=>'Stolen']]])->assertNotFound();
+        $this->assertDatabaseHas('clients',['id'=>$other->id,'company_name'=>'Other']);
+        $this->patchJson(route('update.clients',$id),['client_type'=>'Company','company_name'=>'No delete','removed_addresses'=>[$addressId]])->assertUnprocessable();
+        $this->getJson(route('clients.lookup',['q'=>'Updated']))->assertOk()->assertJsonCount(1);
+        $this->getJson(route('clients.data',$id))->assertOk()->assertJsonPath('client.email','company@example.test');
+        $this->get(route('edit.clients',$id))->assertOk()->assertSee('client-full-form');
+        $this->postJson(route('store.clients'),['client_type'=>'Individual','company_name'=>'Person','date_of_birth'=>'1985-05-06','contacts'=>[['name'=>'Must not save']],'phones'=>[['phone'=>'555']]])->assertCreated();
+        $this->assertDatabaseCount('contact_clients',2);
+        $this->postJson(route('store.clients'),['client_type'=>'Individual','company_name'=>'Person','email'=>'bad','date_of_birth'=>'invalid'])->assertUnprocessable();
+    }
+    public function test_owner_lookup_and_update_share_existing_record_and_keep_address_ids(): void {
+        $this->extendOwnersAndProfile();
+        $owner=\App\Models\Holder::create(['company_name'=>'Find Owner','owner_type'=>'Company','contact_name'=>'Contact']);
+        $address=\App\Models\AddressHolder::create(['id_holder'=>$owner->id,'address'=>'Stored address','commercial_address'=>'Establishment']);
+        $this->getJson(route('holder.lookup',['q'=>'Find']))->assertOk()->assertJsonPath('0.id',$owner->id);
+        $this->getJson(route('holder.data',$owner->id))->assertOk()->assertJsonPath('addresses.0.id',$address->id);
+        $this->patchJson(route('update.holder',$owner->id),['company_name'=>'Updated Owner','address_ids'=>[$address->id],'address'=>['Updated address'],'commercial_address'=>['Updated establishment']])->assertOk()->assertJsonPath('owner.id',$owner->id);
+        $this->assertDatabaseCount('holder',1);$this->assertDatabaseCount('address_holder',1);
+    }
+    public function test_appearance_is_user_scoped_and_reset_preserves_other_preferences(): void {
+        $this->extendClientsAndAppearance();
+        DB::table('users')->insert([['id'=>1,'name'=>'One','email'=>'one@example.test'],['id'=>2,'name'=>'Two','email'=>'two@example.test']]);
+        DB::table('users')->where('id',1)->update(['results_columns'=>json_encode(['visible'=>['trademark']])]);
+        $user=$this->app['auth']->user();$user->exists=true;$user->setTable('users');$user->setRawAttributes((array)DB::table('users')->where('id',1)->first(),true);
+        $this->post(route('account.appearance'),['theme'=>'dark','intensity'=>35,'blur'=>7,'user_id'=>2,'wallpaper'=>\Illuminate\Http\UploadedFile::fake()->image('wallpaper.png')])->assertRedirect(route('account.settings'));
+        $this->assertDatabaseHas('users',['id'=>1,'appearance_theme'=>'dark','wallpaper_intensity'=>35,'wallpaper_blur'=>7]);
+        $this->assertDatabaseHas('users',['id'=>2,'appearance_theme'=>'light']);
+        $path=DB::table('users')->where('id',1)->value('wallpaper_path');$this->assertFileExists(public_path($path));
+        $this->get(route('account.settings'))->assertOk()->assertSee('Appearance')->assertSee('Wallpaper Intensity');
+        $this->post(route('account.appearance'),['action'=>'reset','wallpaper'=>\Illuminate\Http\UploadedFile::fake()->create('invalid.txt')])->assertRedirect();$this->assertDatabaseHas('users',['id'=>1,'appearance_theme'=>'light','wallpaper_path'=>null,'name'=>'One','email'=>'one@example.test']);
+        $this->assertSame(['visible'=>['trademark']],json_decode(DB::table('users')->where('id',1)->value('results_columns'),true));
+        $this->assertFileDoesNotExist(public_path($path));
+        $this->post(route('account.appearance'),['theme'=>'bad','intensity'=>101,'blur'=>-1])->assertSessionHasErrors(['theme','intensity','blur']);
+    }
+    public function test_txt_export_has_full_values_and_uses_current_export_scope(): void {
+        $record=Trademarks::create(['trademark'=>'Full export name','our_ref'=>'001234','status'=>'Registered']);
+        $response=$this->post(route('trademarks.export'),['format'=>'txt','ids'=>[$record->id],'status'=>'Live'])->assertOk();
+        $file=$response->baseResponse->getFile()->getPathname();$contents=file_get_contents($file);$this->assertStringContainsString('Full export name',$contents);$this->assertStringContainsString('001234',$contents);@unlink($file);
+    }
+
     public function test_slide_over_uses_shared_owner_storage_and_returns_saved_addresses(): void
     {
         $this->extendOwnersAndProfile();
@@ -781,7 +844,7 @@ class TrademarkFileTest extends TestCase
         $doc = $this->document($response->getContent());
         $this->assertSame(1, $doc->query('//*[@data-global-search]')->length);
         $this->assertSame(5, $doc->query('//*[contains(@class,"legal-new")]//li/*[self::a or self::button]')->length);
-        $this->assertSame(0, $doc->query('//form[@id="trademark-search-form"]//button[@type="submit"]')->length);
+        $this->assertSame(1, $doc->query('//dialog[@id="search-filters-drawer"]//form[@id="trademark-search-form"]//button[@type="submit"]')->length);
     }
 
     public function test_live_results_paginate_on_the_server_with_synchronized_controls(): void
@@ -801,7 +864,7 @@ class TrademarkFileTest extends TestCase
         $this->assertSame(2, $doc->query('//*[@data-results-pagination]')->length);
         $this->assertSame(2, $doc->query('//*[@data-results-page-size]/option[@selected and @value="50"]')->length);
         $this->assertSame(22, $doc->query('//table[@id="products-list"]/thead/tr/th')->length);
-        $this->assertSame('Results', trim($doc->query('//*[contains(@class,"tm-results-panel")]//h5')->item(0)->textContent));
+        $this->assertSame('Search Results', trim($doc->query('//*[contains(@class,"tm-results-panel")]//h5')->item(0)->textContent));
         $this->assertSame(2, $doc->query('//*[@data-results-page and normalize-space(.)="Last"]')->length);
         $response = $this->get(route('advance_search', ['status' => 'Live', 'page' => 3]))->assertOk();
         $lastPage = $response->viewData('trademarks');

@@ -1,0 +1,7 @@
+PHPUnit 9.6.34 by Sebastian Bergmann and contributors.
+
+.......................................................           55 / 55 (100%)
+
+Time: 00:12.635, Memory: 86.00 MB
+
+OK (55 tests, 827 assertions)

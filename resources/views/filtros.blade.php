@@ -3,18 +3,11 @@
     $selectedStatus = request('status') ?: 'Live';
     if ($selectedStatus === 'all_except_abandoned') $selectedStatus = 'Live';
 @endphp
-<div class="container-fluid">
-    <div class="card tm-search-panel">
-        <form id="trademark-search-form" action="{{ route('advance_search') }}" method="GET" novalidate>
-            <div class="card-header tm-search-heading">
-                <div><h5>Search</h5><p class="text-sm mb-0">Use filters to find specific trademark records.</p></div>
-                <div class="tm-search-actions">
-                    <button class="btn btn-sm mb-0" type="button" id="tm-advanced-toggle" data-bs-toggle="collapse" data-bs-target="#advancedSearch" aria-expanded="false" aria-controls="advancedSearch">Filters</button>
-                </div>
-            </div>
-            <div class="collapse" id="advancedSearch">
-            <div class="card-body">
-                <div class="tm-primary-filters tm-search-grid mt-3">
+<dialog class="owner-drawer filter-drawer" id="search-filters-drawer" aria-labelledby="search-filters-title">
+<form id="trademark-search-form" action="{{ route('advance_search') }}" method="GET" novalidate>
+<header><div><h2 id="search-filters-title">Search Filters</h2><p class="text-sm tm-results-subtitle">Use filters to find specific trademark records.</p></div><button type="button" data-close-filters aria-label="Close Search Filters">&times;</button></header>
+<div class="owner-drawer-body">
+                <div class="tm-primary-filters drawer-filter-grid">
                     <div><label class="form-label" for="origin">Department</label>
                         <select class="form-control" name="origin" id="origin">
                             <option value="" @selected($selectedOrigin === '')>All</option>
@@ -44,7 +37,7 @@
                             @include('trademark._search-country-options')
                         </select>
                     </div>
-                    <div><label class="form-label" for="search-specific-files">Specific Files</label>
+                    <div class="full"><label class="form-label" for="search-specific-files">Specific Files</label>
                         <input id="search-specific-files" name="specific_files" class="form-control" value="{{ request('specific_files') }}" placeholder="e.g. 1002, 1005-1008" aria-describedby="tm-search-error">
                     </div>
                 </div>
@@ -67,8 +60,6 @@
                     </div>
                     @endforeach
                 </div>
-            </div>
-            </div>
-        </form>
-    </div>
-</div>
+
+</div><footer><button type="button" data-clear-filters>Clear</button><button type="submit">Apply</button></footer>
+</form></dialog>

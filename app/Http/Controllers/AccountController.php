@@ -46,6 +46,23 @@ class AccountController extends Controller
         return view('account.profile', ['account' => $request->user(), 'editing' => true]);
     }
 
+    public function appearance(Request $request) {
+        $data=$request->validate(['action'=>'nullable|in:save,reset,remove','theme'=>'required_unless:action,reset|in:light,dark,system', 'intensity'=>'required_unless:action,reset|integer|min:0|max:100','blur'=>'required_unless:action,reset|integer|min:0|max:20','wallpaper'=>'exclude_if:action,reset,remove|nullable|image|mimes:jpg,jpeg,png,webp|max:5120']);
+        $user=$request->user();$old=$user->wallpaper_path;$new=null;
+        if(($data['action']??'save')==='reset'){$user->appearance_theme='light';$user->wallpaper_intensity=100;$user->wallpaper_blur=0;$user->wallpaper_path=null;}
+        else {
+            $user->appearance_theme=$data['theme'];$user->wallpaper_intensity=$data['intensity'];$user->wallpaper_blur=$data['blur'];
+            if(($data['action']??'')==='remove')$user->wallpaper_path=null;
+            elseif($request->hasFile('wallpaper')) {
+                $file=$request->file('wallpaper');$directory=public_path('uploads/wallpapers');if(!is_dir($directory))mkdir($directory,0755,true);
+                $new='uploads/wallpapers/'.\Illuminate\Support\Str::uuid().'.'.$file->extension();$file->move($directory,basename($new));$user->wallpaper_path=$new;
+            }
+        }
+        try{$user->save();}catch(\Throwable $error){if($new)@unlink(public_path($new));throw $error;}
+        if($old&&$old!==$user->wallpaper_path&&preg_match('~^uploads/wallpapers/[a-f0-9-]+\.(jpg|jpeg|png|webp)$~i',$old))@unlink(public_path($old));
+        return redirect()->route('account.settings')->with('appearance_saved',true);
+    }
+
     public function results(Request $request)
     {
         $max = count(\App\Support\ResultsColumns::definitions());

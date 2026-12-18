@@ -1,0 +1,402 @@
+Trademarks — Search Results / Our Ref.
+Corregir la alineación de la columna Our Ref. dentro de la tabla de Search Results.
+Centrar horizontal y verticalmente el encabezado Our Ref. y los números de referencia de todas las filas.
+Garantizar que el encabezado y los números de referencia compartan exactamente el mismo eje vertical.
+Evitar que el indicador de ordenamiento desplace el texto del encabezado respecto al centro de la columna.
+Conservar la tipografía, tamaño, color y animación de subrayado actuales.
+No modificar el ancho de la columna ni sus funcionalidades.
+Trademarks — Column Settings / Estab. Address
+En el panel de configuración de columnas de Search Results, sustituir la etiqueta Owner Address por Estab. Address.
+Aplicar este mismo cambio al encabezado de la columna correspondiente en la tabla de resultados.
+Conservar su posición, dimensiones, configuración de visibilidad y funcionalidad actuales.
+
+kept — New Owner / Ajustes visuales y funcionales
+
+1. Cambio de nomenclatura
+En la cortinilla New Owner, tanto en la modalidad Company como en Individual, sustituir la denominación Industrial / Commercial Address por Estab. Address.
+2. Alineación de los chevrons
+Actualmente, algunos chevrons se encuentran demasiado próximos al borde derecho de los campos de selección.
+Corregir su posición en los siguientes campos:
+Company: Country.
+Individual: Sex y Country.
+Respetar los márgenes interiores, dimensiones y alineación de los chevrons que se han venido utilizando en los demás selectores de kept.
+3. Selector de Owner Type
+Sustituir el círculo azul que actualmente indica la selección de Company o Individual por el círculo negro con palomita blanca que se utiliza en el panel de configuración de columnas de Search Results.
+Conservar el tamaño, las proporciones y el diseño de dicho componente, permitiendo seleccionar únicamente una de las dos opciones a la vez.
+4. Incorporación de una barra de búsqueda
+Entre el título New Owner y el apartado Owner Type, incorporar una barra de búsqueda con el mismo diseño y estilo visual que las demás barras de búsqueda de kept.
+El placeholder deberá ser:
+Search owner
+Esta barra permitirá buscar titulares previamente registrados en el sistema.
+Al seleccionar un titular existente, todos sus datos deberán cargarse automáticamente en los campos de la cortinilla, permitiendo consultar, corregir o actualizar su información, así como agregar domicilios adicionales.
+Al guardar las modificaciones, deberá actualizarse el registro existente, evitando la creación de titulares duplicados.
+La cortinilla conservará también su funcionalidad actual para la creación de nuevos titulares.
+5. Título dinámico de la cortinilla
+El título New Owner deberá ser dinámico y actualizarse automáticamente conforme a la información capturada.
+Al abrir la cortinilla sin información, el título será New Owner.
+En Company, el título cambiará conforme se escriba en el campo Company Name.
+En Individual, el título cambiará conforme se escriba en el campo Full Name.
+Al buscar y seleccionar un titular existente, el título mostrará automáticamente el nombre de dicho titular.
+Si se elimina el nombre capturado, el título volverá a mostrar New Owner.
+La actualización del título deberá realizarse en tiempo real, sin necesidad de guardar el registro y sin generar parpadeos o desplazamientos innecesarios en el formulario.
+6. Consideraciones generales
+Conservar el diseño, ancho, transparencia, tipografía, proporciones, distribución de campos y animaciones actuales de la cortinilla.
+Objetivo: convertir la cortinilla New Owner en una herramienta de acceso rápido que permita tanto crear nuevos titulares como consultar y actualizar titulares existentes, sin necesidad de abandonar el expediente en el que se está trabajando.
+
+kept — Sidebar Toggle / Área superior
+Eliminar el icono ubicado en la esquina superior derecha del Sidebar, encima del logotipo de ROMEROIP.
+Convertir toda la superficie situada por encima del logotipo en un área interactiva.
+Al hacer clic en cualquier punto de dicha superficie, el Sidebar deberá contraerse o expandirse, según su estado.
+Mostrar el cursor en forma de mano al posicionarse sobre esta área.
+Conservar la animación actual de apertura y cierre del Sidebar.
+Mantener las dimensiones y posición del logotipo.
+No incorporar ningún icono sustituto ni elemento visual adicional.
+La finalidad es conseguir una apariencia más limpia y minimalista, sin perder la funcionalidad existente.
+
+kept — Header / Breadcrumb
+
+Modificar el texto de navegación ubicado junto al Sidebar Toggle Button en el encabezado superior.
+En la página de búsqueda de marcas deberá mostrarse de la siguiente manera:
+Trademarks › Search
+Tamaño de fuente: 13 px.
+Trademarks: color gris claro.
+Chevron orientado hacia la derecha: color gris claro.
+Search: color negro.
+Conservar la tipografía Inter Display.
+Mantener una separación uniforme entre los tres elementos y su correcta alineación vertical.
+El nombre del módulo deberá mostrarse en gris claro y el nombre de la página activa en negro.
+Aplicar este mismo criterio de jerarquía visual en los demás módulos y páginas de kept.
+
+kept — Header Alignment & Workspace Margins
+
+1. Márgenes generales del área de trabajo
+Actualmente, los márgenes exteriores del área de trabajo son inconsistentes, generando una apariencia visual desequilibrada.
+Se solicita:
+Tomar como referencia la separación existente entre el Sidebar y los bloques Search y Results.
+Aplicar esa misma separación entre el extremo derecho de los bloques y el límite derecho de la ventana.
+Mantener márgenes laterales simétricos dentro del área de trabajo.
+Evitar que los bloques queden demasiado próximos a los límites de la ventana.
+2. Encabezado superior
+El encabezado deberá percibirse como un rectángulo horizontal flotante e independiente, con esquinas redondeadas.
+Agregar una separación superior equivalente a la que existe entre el Sidebar y el límite superior del área de trabajo.
+Alinear el borde superior del encabezado con el borde superior del Sidebar.
+Alinear exactamente los extremos izquierdo y derecho del encabezado con los extremos correspondientes de Search y Results.
+Evitar que el encabezado se extienda más allá de dichos bloques.
+3. Consistencia de los contenedores
+Header, Search y Results deberán compartir las mismas reglas de anchura y márgenes laterales.
+La alineación deberá conservarse:
+Al maximizar la ventana.
+Al reducir o ampliar sus dimensiones.
+Al contraer o expandir el Sidebar.
+Los cambios en el tamaño de la ventana no deberán provocar que los márgenes desaparezcan o se vuelvan asimétricos.
+4. Transparencia del encabezado
+Conservar el efecto de cristal translúcido del encabezado y revisar su intensidad tomando como referencia la maqueta previamente proporcionada.
+El encabezado deberá distinguirse como una superficie independiente, con espacio visible alrededor de sus cuatro lados.
+5. Alcance
+No modificar las dimensiones de los controles interiores, la tipografía, los botones, las animaciones ni las funcionalidades existentes.
+El ajuste corresponde exclusivamente a los márgenes exteriores, la alineación y el tratamiento visual del contenedor del encabezado.
+
+
+Objetivo: conseguir una composición equilibrada, con márgenes uniformes, contenedores perfectamente alineados y suficiente espacio negativo alrededor de cada elemento.
+
+kept — Trademarks / Search Filters
+
+1. Nuevo icono de Filters en el encabezado
+Incorporar el icono de Filters (tres líneas horizontales con controles deslizantes) en el encabezado superior, inmediatamente después de la barra de búsqueda y antes del botón +.
+Utilizar el icono mostrado en la maqueta de referencia.
+Mantener el mismo tamaño, color y grosor de trazo que los demás iconos del encabezado.
+No incorporar texto, chevron ni círculo de fondo permanente.
+Aplicar la misma animación de hover que los demás controles del encabezado.
+Al hacer clic, deberá abrirse la cortinilla Search Filters.
+Imagen ilustrativa
+
+2. Cortinilla Search Filters
+Trasladar todos los filtros que actualmente se encuentran dentro de la tarjeta Search a una cortinilla lateral derecha.
+Reutilizar el componente de cortinilla desarrollado para New Owner, conservando su ancho, transparencia, esquinas redondeadas, tipografía, animación de apertura y cierre y desplazamiento vertical independiente.
+La cortinilla deberá contener:
+Título: Search Filters
+Subtítulo: Use filters to find specific trademark records.
+El subtítulo deberá mostrarse en gris, utilizando el mismo estilo tipográfico de la descripción de la tarjeta Search actual.
+No incorporar ningún icono junto al título. Conservar el botón de cierre × en la esquina superior derecha.
+Distribución de los filtros
+Organizar los campos en dos columnas de igual ancho, conforme a la siguiente distribución:
+Columna izquierda
+Columna derecha
+Department
+Status
+Class
+Country / Office
+Specific Files (ancho completo)
+
+Declaration of Use Due Date
+Renewal Due Date
+Filing Date
+Registration Date
+Specific Files deberá ocupar el ancho completo de ambas columnas.
+Conservar los valores predeterminados, selectores, calendarios, opciones y funcionalidades actuales de los nueve filtros.
+En la parte inferior derecha incorporar los botones Clear y Apply, conforme a la maqueta.
+Clear: restablecer los filtros a sus valores predeterminados.
+Apply: aplicar los filtros, actualizar la tabla de resultados y cerrar la cortinilla.
+×: cerrar la cortinilla sin aplicar los cambios pendientes.
+Al volver a abrir la cortinilla, deberán conservarse los filtros previamente aplicados.
+
+3. Eliminación de la tarjeta Search
+Eliminar completamente la tarjeta Search que actualmente contiene el título, subtítulo, botón Filters y campos de filtrado.
+Esta tarjeta dejará de existir tanto en su estado expandido como contraído, ya que toda su funcionalidad será trasladada a la nueva cortinilla.
+No deberá quedar ningún espacio vacío correspondiente a la tarjeta eliminada.
+
+
+4. Modificación de la tarjeta Results
+Una vez eliminada la tarjeta Search, desplazar hacia arriba la tarjeta Results para que quede inmediatamente debajo del encabezado superior, respetando los márgenes y separaciones establecidos.
+Cambiar su título:
+Actual: Results
+Nuevo: Search Results
+Conservar el subtítulo actual:
+Use global search or advanced filters to find specific trademark records.
+Mantener sin modificaciones:
+Botón Columns.
+Botón Export.
+Tabla de resultados.
+Configuración de columnas.
+Selección de expedientes.
+Paginación.
+Contador de resultados.
+Funcionalidades de búsqueda y exportación.
+5. Consideraciones generales
+La apertura de Search Filters no deberá desplazar, comprimir ni modificar las dimensiones de Search Results.
+La cortinilla deberá superponerse al área de trabajo, de la misma manera que New Owner.
+No modificar la lógica de búsqueda existente. Únicamente se solicita reorganizar la interfaz y trasladar los filtros a la cortinilla.
+Objetivo: simplificar la interfaz, eliminar contenedores innecesarios y maximizar el espacio disponible para la consulta de expedientes.
+
+kept — New / Dropdown Position
+Corregir la posición del menú desplegable de + New, ya que actualmente existe una separación vertical excesiva entre el botón y el menú.
+El menú deberá desplegarse inmediatamente debajo del botón que lo activa.
+Dejar únicamente una separación vertical de aproximadamente 8 px.
+Mantener el extremo derecho del menú alineado con el extremo derecho del botón.
+Garantizar que esta posición se conserve al redimensionar la ventana y al contraer o expandir el Sidebar.
+Conservar la transparencia, sombra, esquinas redondeadas, dimensiones, animaciones y opciones actuales del menú.
+Esta corrección deberá mantenerse cuando se sustituya el botón + New por el nuevo icono +.
+
+
+
+
+Trademarks — Export Menu / Icons & Divider
+Actualizar el menú desplegable de Export en Search Results.
+1. Opciones e iconos
+El menú deberá contener las siguientes opciones, en este orden:
+Excel (.xlsx)
+Word (.docx)
+PDF (.pdf)
+CSV (.csv)
+TXT (.txt)
+Custom Template
+Incorporar a la izquierda de cada opción su icono representativo, respetando las formas características de Microsoft Excel, Microsoft Word y Adobe Acrobat.
+Todos los iconos deberán ser monocromáticos, en color negro, de trazo fino y del mismo tamaño que el icono de Custom Template.
+2. Línea divisoria
+Incorporar una línea divisoria horizontal de color gris claro entre TXT (.txt) y Custom Template, respetando los márgenes interiores del menú.
+3. Funcionalidad
+Incorporar la exportación en formato TXT (.txt), además de los formatos existentes.
+4. Consideraciones generales
+Conservar la transparencia, tipografía, esquinas redondeadas, sombra, espaciado y animaciones de hover actuales del menú.
+
+
+kept — Account Settings / Results Preferences
+Actualmente, la sección Results Preferences dentro de Account Settings presenta un error de distribución y adaptación de sus componentes.
+1. Corrección del diseño
+Corregir la distribución de los campos y controles.
+Evitar que los nombres de las columnas se dividan letra por letra.
+Mostrar todos los textos horizontalmente.
+Evitar que los campos numéricos, círculos de selección y flechas de ordenamiento se encimen.
+Ajustar el ancho del contenedor al espacio disponible en el área de trabajo.
+2. Consistencia visual
+Utilizar como referencia el panel de configuración de columnas que actualmente funciona en Search Results.
+Reutilizar su diseño, distribución, tipografía, espaciado, círculos de selección y controles de ordenamiento.
+No desarrollar un diseño diferente para Account Settings.
+3. Adaptación al tamaño de la ventana
+Garantizar que la distribución se adapte correctamente al redimensionar la ventana y al contraer o expandir el Sidebar, sin deformar los componentes.
+4. Encabezado superior
+Actualmente, el encabezado muestra Dashboard al ingresar a Account Settings.
+Sustituirlo por Account Settings, de manera que identifique correctamente la página activa.
+5. Funcionalidad
+Conservar todas las preferencias de visibilidad, orden y ancho de las columnas, así como su funcionamiento y almacenamiento.
+
+kept — Account Settings / Appearance
+Incorporar una nueva sección denominada Appearance dentro de Account Settings, destinada a la personalización visual de kept.
+1. Theme
+Permitir al usuario seleccionar entre las siguientes modalidades:
+Light Mode: tema claro.
+Dark Mode: tema oscuro.
+System: adaptación automática a la configuración de apariencia del sistema operativo.
+El cambio de tema deberá aplicarse a todos los componentes de kept, incluyendo Sidebar, encabezado, tarjetas, tablas, formularios, cortinillas, menús desplegables, calendarios e iconos.
+Ambos temas deberán conservar la misma estructura, dimensiones, tipografía, animaciones y funcionalidades.
+2. Wallpaper
+Incorporar un apartado denominado Wallpaper, que permita personalizar la imagen de fondo del programa.
+Permitir cargar imágenes en formato JPG, PNG y WebP.
+Mostrar una vista previa del wallpaper seleccionado.
+Incorporar un botón Change Wallpaper para cargar o sustituir la imagen.
+Incorporar un botón Remove Wallpaper para regresar al fondo predeterminado.
+Conservar las proporciones originales de la imagen, sin deformarla.
+Ajustar automáticamente la imagen a las dimensiones de la ventana.
+Mantener el wallpaper fijo durante el desplazamiento vertical del contenido.
+3. Wallpaper Intensity
+Incorporar un control deslizante horizontal (slider) denominado Wallpaper Intensity, que permita regular la intensidad visual de la imagen de fondo.
+Rango de 0 % a 100 %.
+0 %: imagen completamente oculta.
+100 %: imagen con su intensidad original.
+Mostrar el porcentaje seleccionado.
+Actualizar la vista previa en tiempo real conforme se desplace el control.
+Este ajuste deberá afectar exclusivamente al wallpaper, sin modificar la opacidad de los textos, iconos, tarjetas ni demás componentes.
+4. Wallpaper Blur
+Incorporar un segundo control deslizante denominado Wallpaper Blur, que permita regular el nivel de desenfoque de la imagen de fondo.
+El usuario podrá elegir entre una imagen completamente nítida o una imagen suavemente desenfocada.
+El efecto deberá visualizarse en tiempo real.
+5. Reset to Default
+Incorporar un botón denominado Reset to Default, que permita restablecer la apariencia original de kept.
+Este botón únicamente deberá afectar las preferencias de Appearance, sin modificar ninguna otra configuración de la cuenta.
+6. Almacenamiento de preferencias
+Todas las preferencias de Appearance deberán:
+Asociarse individualmente a la cuenta de cada usuario.
+Conservarse al cerrar sesión.
+Mantenerse al ingresar desde otro navegador o equipo.
+Aplicarse automáticamente al iniciar sesión.
+No afectar la configuración de otros usuarios.
+7. Consideraciones generales
+El diseño de esta sección deberá mantener la identidad visual de kept, utilizando controles compactos, tipografía Inter Display, esquinas redondeadas y las animaciones existentes.
+Garantizar la correcta legibilidad de la información independientemente del tema, wallpaper, intensidad o desenfoque seleccionados.
+Objetivo: permitir que cada usuario personalice la apariencia de su entorno de trabajo sin afectar la estructura ni las funcionalidades del programa.
+
+kept — Clients / New Client
+1. Rediseño del formulario New Client
+Rediseñar el formulario actual de New Client tomando como referencia el diseño y funcionamiento de New Owner.
+Mantener los mismos criterios de tipografía, dimensiones, proporciones, márgenes, espaciados, selectores, botones y animaciones.
+Evitar contenedores innecesarios, espacios vacíos excesivos y campos desproporcionados.
+Al ampliar las dimensiones de la ventana, deberá aumentar el espacio disponible alrededor del formulario, sin deformar ni ampliar excesivamente las cajas de texto.
+2. Client Type
+Incorporar un selector denominado Client Type, con las siguientes opciones:
+Company.
+Individual.
+Company deberá aparecer seleccionado de manera predeterminada.
+Sustituir los círculos azules por los círculos negros con palomita blanca utilizados en el panel de configuración de columnas de Search Results.
+El formulario deberá adaptar automáticamente sus campos al tipo de cliente seleccionado.
+3. Company
+Las secciones del formulario deberán aparecer exactamente en el siguiente orden:
+Client
+Company Name
+Country
+Tax No.
+Website
+Email
+Phone
+Telephone
+Telephone
+Mobile
+Fax
+Incorporar el botón + Phone, que permitirá agregar números telefónicos adicionales.
+Address
+Address
+Billing Address
+Incorporar el botón + Address, que permitirá agregar domicilios adicionales.
+Contact
+Contact Name
+Short Name
+Position
+Telephone
+Mobile
+Fax
+Email
+Incorporar el botón + Contact, que permitirá agregar diferentes personas de contacto pertenecientes a una misma empresa.
+Cada contacto deberá contar con su propia información y podrá editarse o eliminarse de manera independiente.
+Los números telefónicos, móviles, correos electrónicos y números de fax de cada contacto serán independientes de los datos generales de la empresa.
+4. Individual
+Mantener el mismo orden de las secciones, adaptando los campos a las personas físicas.
+Client
+Full Name
+Sex
+Country
+Birth Place
+Birth Date
+CURP
+Tax No.
+Website
+Email
+Phone
+Telephone
+Telephone
+Mobile
+Fax
+Incorporar el botón + Phone.
+Address
+Address
+Billing Address
+Incorporar el botón + Address.
+No mostrar la sección Contact en la modalidad Individual.
+Todos los campos Fax deberán ser opcionales, tanto en Company como en Individual y en los contactos adicionales.
+5. Nomenclatura y botones
+Realizar los siguientes cambios respecto al formulario actual:
+VAT No. → Tax No.
+Phone (nombre del campo) → Telephone.
+Company name → Company Name.
+Contact name → Contact Name.
+Short name → Short Name.
+Phone + → + Phone.
+Address + → + Address.
+Contact + → + Contact.
+El signo + deberá aparecer siempre antes del texto del botón.
+Conservar la información previamente almacenada en los campos cuya denominación sea modificada.
+Los botones + Phone, + Address y + Contact deberán mantener el mismo diseño de cápsula, dimensiones, tipografía y animación de hover que el botón + Address de New Owner.
+6. Cortinilla New Client
+Desarrollar una cortinilla lateral derecha denominada New Client, reutilizando el componente desarrollado para New Owner.
+Conservar exactamente los mismos criterios visuales y funcionales:
+Ancho de la cortinilla.
+Transparencia y desenfoque.
+Esquinas redondeadas.
+Animación de apertura y cierre.
+Desplazamiento vertical independiente.
+Botón de cierre ×.
+Dimensiones y proporciones de los campos.
+Botones Cancel y Save.
+La cortinilla deberá permitir realizar las mismas operaciones que el formulario completo de Clients, utilizando una distribución compacta de una o dos columnas, según corresponda.
+No incorporar tarjetas blancas adicionales dentro de la cortinilla.
+Al seleccionar New Client desde el menú desplegable del icono + del encabezado, deberá abrirse la cortinilla sin abandonar la página o expediente activo.
+Su apertura no deberá desplazar ni comprimir los elementos del área de trabajo.
+7. Barra de búsqueda de clientes
+Entre el título New Client y el selector Client Type, incorporar una barra de búsqueda con el mismo diseño utilizado en New Owner.
+El placeholder deberá ser:
+Search client
+Esta barra permitirá buscar clientes previamente registrados en el sistema.
+Al seleccionar un cliente existente, cargar automáticamente toda su información, incluyendo teléfonos, domicilios y contactos asociados.
+Desde la cortinilla deberá ser posible:
+Consultar la información del cliente.
+Corregir o actualizar sus datos.
+Agregar o modificar números telefónicos.
+Agregar o modificar domicilios.
+Agregar, modificar o eliminar contactos.
+Actualizar los datos de comunicación de cada contacto.
+Al guardar las modificaciones de un cliente existente, deberá actualizarse su registro en la base de datos, evitando la creación de registros duplicados.
+La cortinilla conservará igualmente su funcionalidad para crear nuevos clientes.
+8. Título dinámico de la cortinilla
+Aplicar el mismo comportamiento solicitado para New Owner.
+Al abrir la cortinilla vacía, mostrar New Client.
+En Company, actualizar el título conforme se escriba en Company Name.
+En Individual, actualizar el título conforme se escriba en Full Name.
+Al seleccionar un cliente existente mediante la barra de búsqueda, mostrar automáticamente su nombre.
+Si se elimina el nombre capturado, regresar al título New Client.
+La actualización deberá realizarse en tiempo real, sin necesidad de guardar el registro y sin generar parpadeos o desplazamientos innecesarios en el formulario.
+9. Encabezado y Search Filters
+En el módulo Clients, incorporar el icono de Filters en el encabezado, siguiendo el mismo diseño y posición establecidos para Trademarks.
+Al hacer clic sobre este icono, deberá abrirse una cortinilla lateral derecha denominada Search Filters, adaptada específicamente a la búsqueda de clientes.
+Reutilizar el componente de Search Filters desarrollado para Trademarks.
+Los campos específicos de filtrado de Clients se definirán posteriormente.
+El encabezado deberá identificar correctamente la página activa:
+Clients › Search
+Clients › New Client
+Utilizar una fuente de 13 px, mostrando Clients en gris claro, el chevron orientado hacia la derecha y el nombre de la página activa en negro.
+No deberá aparecer Dashboard al ingresar a este módulo.
+10. Consideraciones generales
+Mantener la consistencia visual y funcional entre Owners y Clients.
+El formulario completo y la cortinilla deberán trabajar sobre los mismos registros de la base de datos.
+Reutilizar los componentes existentes siempre que sea posible.
+Respetar los márgenes interiores de los campos, especialmente la posición de los chevrons.
+Mantener las animaciones, transiciones y efectos de hover establecidos en kept.
+Conservar toda la información previamente registrada.
+Objetivo: desarrollar un módulo Clients visual y funcionalmente consistente con Owners, permitiendo la creación, consulta y actualización de clientes, teléfonos, domicilios y contactos sin necesidad de abandonar el área de trabajo activa.

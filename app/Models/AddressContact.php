@@ -13,5 +13,5 @@ class AddressContact extends Model
     protected $table = 'adress_clients';
     protected $fillable = ['id_clients',
                             'address',
-                            'billing_address'];
+                            'billing_address', 'removed_at'];
 }

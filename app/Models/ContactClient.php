@@ -15,5 +15,5 @@ class ContactClient extends Model
                             'name',
                             'short_name',
                             'position',
-                            'email'];
+                            'email', 'telephone', 'mobile', 'fax', 'removed_at'];
 }

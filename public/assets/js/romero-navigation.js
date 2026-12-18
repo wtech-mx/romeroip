@@ -49,7 +49,7 @@
         }
     }, true);
     document.addEventListener('submit', event => {
-        if (event.defaultPrevented || event.target.id === 'new-owner-form') return;
+        if (event.defaultPrevented || ['new-owner-form','new-client-form','trademark-search-form'].includes(event.target.id)) return;
         if (event.target === editForm) {
             if (editForm.checkValidity()) leaving = true;
         } else if (!event.target.matches('[data-quick-search], [data-global-search], #trademark-search-form')) {

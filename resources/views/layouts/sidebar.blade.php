@@ -1,6 +1,6 @@
 <aside class="sidenav bg-white navbar navbar-vertical navbar-expand-xs border-0 my-3 fixed-start ms-4 legal-sidenav" id="sidenav-main">
   <div class="sidenav-header">
-    <button type="button" class="legal-sidebar-toggle" data-sidebar-toggle aria-controls="sidenav-main" aria-expanded="true" aria-label="Collapse sidebar"><i class="bi bi-layout-sidebar" aria-hidden="true"></i></button>
+    <button type="button" class="legal-sidebar-toggle" data-sidebar-toggle aria-controls="sidenav-main" aria-expanded="true" aria-label="Collapse sidebar"></button>
     <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none" aria-hidden="true" id="iconSidenav"></i>
     <a class="navbar-brand m-0" href="{{ route('dashboard') }}">
       <img src="{{ asset('logo/romeroip-logo.jpeg') }}" class="navbar-brand-img legal-brand-full" alt="ROMEROIP Intellectual Property">

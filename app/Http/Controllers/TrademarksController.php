@@ -90,13 +90,13 @@ class TrademarksController extends Controller
     /* Trae los contacto con el cliente seleccionado  */
     public function GetClientAgainstMainCatEdit($id)
     {
-        echo json_encode(DB::table('contact_clients')->where('id_client', $id)->get());
+        echo json_encode(DB::table('contact_clients')->where('id_client', $id)->whereNull('removed_at')->get());
     }
 
     /* Trae los contacto con el cliente seleccionado  */
     public function GetAddressAgainstMainCatEdit($id)
     {
-        echo json_encode(DB::table('adress_clients')->where('id_clients', $id)->get());
+        echo json_encode(DB::table('adress_clients')->where('id_clients', $id)->whereNull('removed_at')->get());
     }
 
     /* Trae los contacto con el cliente seleccionado  */
@@ -329,7 +329,7 @@ class TrademarksController extends Controller
     public function export(Request $request, \App\Services\TrademarkExport $exporter)
     {
         $data = $request->validate([
-            'format' => ['required', Rule::in(['xlsx', 'csv', 'docx', 'pdf', 'template'])],
+            'format' => ['required', Rule::in(['xlsx', 'csv', 'docx', 'pdf', 'txt', 'template'])],
             'ids' => 'required|array|min:1|max:10000', 'ids.*' => 'required|integer|min:1|distinct',
             'template' => ['nullable', Rule::in(array_keys($exporter->templates()))],
         ]);

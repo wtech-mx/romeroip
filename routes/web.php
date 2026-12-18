@@ -31,6 +31,12 @@ Route::get('/dashboard', [HomeController::class, 'index'])->name('dashboard');
 Route::get('/lang/change', [HomeController::class, 'change'])->name('changeLang');
 
 Route::group(['middleware' => ['auth']], function() {
+    Route::get('/holder/lookup', [App\Http\Controllers\HolderController::class, 'lookup'])->name('holder.lookup');
+    Route::get('/holder/data/{id}', [App\Http\Controllers\HolderController::class, 'data'])->name('holder.data');
+    Route::get('/clients/lookup', [App\Http\Controllers\ClientController::class, 'lookup'])->name('clients.lookup');
+    Route::get('/clients/data/{id}', [App\Http\Controllers\ClientController::class, 'data'])->name('clients.data');
+    Route::post('/account-settings/appearance', [App\Http\Controllers\AccountController::class, 'appearance'])->name('account.appearance');
+
     Route::patch('/my-profile', [App\Http\Controllers\AccountController::class, 'updateProfile'])->name('account.profile.update');
     Route::get('/my-profile', [App\Http\Controllers\AccountController::class, 'show'])->name('account.profile');
     Route::patch('/account-settings/results', [App\Http\Controllers\AccountController::class, 'results'])->name('account.results');

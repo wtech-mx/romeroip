@@ -41,12 +41,15 @@
         }
 
     </style> --}}
+  @include('shared.appearance')
+  <link rel="stylesheet" href="{{ asset('assets/css/kept-workspace.css') }}?v={{ filemtime(public_path('assets/css/kept-workspace.css')) }}">
   @livewireStyles
 
 
 </head>
 
 <body class="g-sidenav-show bg-gray-100 legal-shell">
+  <div class="kept-wallpaper" aria-hidden="true"></div>
   <div class="min-height-300 position-absolute w-100 legal-shell-bg"></div>
 
    <!-- Sidenav -->
@@ -76,6 +79,7 @@
     {{-- @include('layouts.modal_config') --}}
   <!-- End Modal lateral Congif -->
 
+  <script src="{{ asset('assets/js/kept-drawers.js') }}?v={{ filemtime(public_path('assets/js/kept-drawers.js')) }}"></script>
   <!--   Core JS Files   -->
   <script src="{{ asset('assets/js/core/popper.min.js')}}"></script>
   <script src="{{ asset('assets/js/core/bootstrap.min.js')}}"></script>
@@ -165,11 +169,14 @@
   <!-- Github buttons -->
   <script async defer src="https://buttons.github.io/buttons.js"></script>
   <!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
-  <script src="{{ asset('assets/js/argon-dashboard.min.js?v=2.0.4')}}"></script>
+  <script src="{{ asset('assets/js/argon-dashboard.min.js') }}?v={{ filemtime(public_path('assets/js/argon-dashboard.min.js')) }}"></script>
   <script src="{{ asset('assets/js/romero-sidebar.js') }}?v={{ filemtime(public_path('assets/js/romero-sidebar.js')) }}"></script>
   <script src="{{ asset('assets/js/romero-navigation.js') }}?v={{ filemtime(public_path('assets/js/romero-navigation.js')) }}"></script>
+  <script src="{{ asset('assets/js/party-search.js') }}?v={{ filemtime(public_path('assets/js/party-search.js')) }}"></script>
   @include('holder._slide-over')
   <script src="{{ asset('assets/js/owner-slide-over.js') }}?v={{ filemtime(public_path('assets/js/owner-slide-over.js')) }}"></script>
+  @include('client._slide-over')
+  <script src="{{ asset('assets/js/client-form.js') }}?v={{ filemtime(public_path('assets/js/client-form.js')) }}"></script>
   @livewireScripts
 </body>
 

@@ -4,6 +4,15 @@
     const results = document.getElementById('trademark-results');
     if (!form || !results) return;
 
+    const drawer = document.getElementById('search-filters-drawer');
+    const captureFilters = () => [...form.elements].filter(e => e.name).map(e => [e.name,e.value]);
+    let committedFilters = captureFilters();
+    function restoreFilters() { committedFilters.forEach(([name,value]) => { if(form.elements[name]) form.elements[name].value=value; }); syncRanges(); }
+    function syncRanges() { form.querySelectorAll('[data-date-range]').forEach(e => { e.querySelector('[data-range-display]').value=window.TrademarkDateRanges.format({from:e.querySelector('[data-range-from]').value,to:e.querySelector('[data-range-to]').value}); e.querySelector('[data-range-display]').setCustomValidity(''); }); }
+    document.querySelector('[data-search-filters]')?.addEventListener('click', () => { restoreFilters(); window.KeptDrawer.open(drawer); });
+    drawer.addEventListener('cancel', e => { e.preventDefault(); restoreFilters(); window.KeptDrawer.close(drawer); });
+    drawer.querySelector('[data-close-filters]').addEventListener('click', () => { restoreFilters(); window.KeptDrawer.close(drawer); });
+    drawer.querySelector('[data-clear-filters]').addEventListener('click', () => { form.querySelectorAll('input,select').forEach(e => { e.value=e.name==='status'?'Live':''; e.setCustomValidity(''); }); syncRanges(); });
     const errorMessage = document.getElementById('tm-search-error');
     const globalInput = document.querySelector('[data-global-search] input[name="q"]');
     const initialResults = results.querySelector('[data-results-total]');
@@ -87,8 +96,7 @@
                 const data = await response.json();
                 errorMessage.textContent = Object.values(data.errors).flat().join(' ');
                 errorMessage.hidden = false;
-                const filters = document.getElementById('tm-advanced-toggle');
-                if (filters.getAttribute('aria-expanded') === 'false') filters.click();
+                window.KeptDrawer.open(drawer);
                 window.RomeroGlobalStatus?.('');
                 return;
             }
@@ -96,6 +104,7 @@
             const html = await response.text();
             if (activeRequest !== controller || controller.signal.aborted) return;
 
+            if (options.applyFilters) { committedFilters = captureFilters(); window.KeptDrawer.close(drawer); }
             if (options.resetSelection) selectedRows.clear();
             results.innerHTML = html;
             const panel = results.querySelector('[data-results-total]');
@@ -130,14 +139,15 @@
         const typed = globalInput?.value.trim();
         if (typed) filterQuery = typed;
         const url = new URL(form.action);
-        url.search = new URLSearchParams(new FormData(form)).toString();
+        const applying = drawer.open;
+        url.search = new URLSearchParams(applying ? new FormData(form) : committedFilters).toString();
         url.searchParams.set('q', filterQuery);
         url.searchParams.set('per_page', pageSize);
         url.searchParams.set('sort', sort);
         url.searchParams.set('direction', direction);
         const directMatch = openSingleMatch;
         openSingleMatch = false;
-        loadResults(url, { resetSelection: true, directMatch });
+        loadResults(url, { resetSelection: true, directMatch, applyFilters: applying });
     });
 
     form.addEventListener('keydown', event => {
@@ -163,6 +173,7 @@
                 control.removeAttribute('aria-invalid');
                 if (control.hasAttribute('data-range-display')) control.title = 'From — To';
             });
+            committedFilters = captureFilters();
             openSingleMatch = false;
             form.requestSubmit();
         },
