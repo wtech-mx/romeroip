@@ -20,6 +20,7 @@
             const response = await fetch(config.url, { method: 'PATCH', headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': config.token }, body: JSON.stringify(preferences), keepalive: true });
             if (!response.ok) throw new Error('Unable to save preferences');
             if (savingRevision === revision && !pendingSave) {
+                try { localStorage.setItem('kept.columns.' + config.userId + '.' + config.url, JSON.stringify({preferences, at: Date.now()})); } catch (_) {}
                 status('Column preferences saved.');
                 statusTimer = setTimeout(() => status(), 3000);
             }
@@ -68,7 +69,7 @@
                 width.addEventListener('input', () => { if (width.checkValidity()) { preferences.widths[key] = Number(width.value); markChanged(); apply(false); clearTimeout(saveTimer); saveTimer = setTimeout(() => { saveTimer = undefined; save(); }, 400); } });
                 row.append(label, width);
                 [-1, 1].forEach(delta => {
-                    const button = document.createElement('button'); button.type = 'button'; button.textContent = delta < 0 ? '↑' : '↓'; button.setAttribute('aria-label', 'Move ' + definitions[key].label + (delta < 0 ? ' left' : ' right'));
+                    const button = document.createElement('button'); button.type = 'button'; button.innerHTML = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(delta < 0 ? 'M10 16V4m-5 5 5-5 5 5' : 'M10 4v12m-5-5 5 5 5-5')+'"/></svg>'; button.setAttribute('aria-label', 'Move ' + definitions[key].label + (delta < 0 ? ' left' : ' right'));
                     button.disabled = fixed.includes(key) || index + delta < 4 || index + delta >= keys.length;
                     button.addEventListener('click', () => { const other = index + delta; [preferences.order[index], preferences.order[other]] = [preferences.order[other], preferences.order[index]]; changed(); }); row.append(button);
                 });
@@ -114,5 +115,9 @@
     window.addEventListener('pagehide', () => { if (saveTimer) { clearTimeout(saveTimer); saveTimer = undefined; save(); } });
     const settings = document.querySelector('.account-panel [data-column-preferences]'); if (settings) settings.hidden = false;
     window.RomeroColumns = { apply, keys: () => keys.filter(key => !fixed.slice(0, 2).includes(key)), label: key => definitions[key].label };
+    window.addEventListener('storage', event => {
+        if (event.key !== 'kept.columns.' + config.userId + '.' + config.url || !event.newValue || saving || saveTimer) return;
+        try { const incoming = JSON.parse(event.newValue).preferences; if (incoming.order?.length === keys.length) { preferences = incoming; apply(); } } catch (_) {}
+    });
     apply();
 })();

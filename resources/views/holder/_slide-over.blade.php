@@ -1,7 +1,7 @@
 <dialog class="owner-drawer" id="new-owner-drawer" aria-labelledby="new-owner-title">
 <form data-lookup-url="{{ route('holder.lookup') }}" data-data-base="{{ url('/holder/data') }}" data-update-base="{{ url('/holder/update') }}" id="new-owner-form" action="{{ route('store.holder') }}" method="post">
 @csrf
-<header><h2 id="new-owner-title">New Owner</h2><button type="button" data-close-owner aria-label="Close New Owner">&times;</button></header>
+<header><h2 id="new-owner-title">New Owner</h2><button type="button" data-close-owner aria-label="Close New Owner"><span aria-hidden="true">&times;</span></button></header>
 <div class="owner-drawer-body">
 <div class="party-search"><label class="visually-hidden" for="drawer-owner-search">Search owner</label><input type="search" id="drawer-owner-search" placeholder="Search owner" autocomplete="off" data-party-search><div data-party-matches role="list" hidden></div></div><div role="alert" data-owner-error hidden></div>
 <fieldset><legend>Owner Type</legend><label><input type="radio" name="owner_type" value="Company" checked> Company</label><label><input type="radio" name="owner_type" value="Individual"> Individual</label></fieldset>
@@ -25,4 +25,4 @@
 <footer><button type="button" data-close-owner>Cancel</button><button type="submit">Save</button></footer>
 </form>
 </dialog>
-<template id="drawer-address-template"><div class="drawer-address"><button type="button" data-remove-owner-address aria-label="Remove Address" title="Remove Address">&times;</button><label>Address<textarea name="address[]" placeholder="Full address" rows="2"></textarea></label><label>Estab. Address<textarea name="commercial_address[]" placeholder="Full industrial or commercial address" rows="2"></textarea></label><input type="hidden" name="address_ids[]" value=""></div></template>
+<template id="drawer-address-template"><div class="drawer-address"><button type="button" data-remove-owner-address aria-label="Remove Address" title="Remove Address"><span aria-hidden="true">&times;</span></button><label>Address<textarea name="address[]" placeholder="Full address" rows="2"></textarea></label><label>Estab. Address<textarea name="commercial_address[]" placeholder="Full industrial or commercial address" rows="2"></textarea></label><input type="hidden" name="address_ids[]" value=""></div></template>

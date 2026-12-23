@@ -8,7 +8,7 @@ class AccountController extends Controller
 {
     public function photo(Request $request)
     {
-        $request->validate(['photo' => 'required|image|mimes:jpg,jpeg,png,webp|max:5120']);
+        $request->validate(['photo' => 'required|image|mimes:jpg,jpeg,png,webp|max:20480'], ['wallpaper.max'=>'The image exceeds the maximum file size of 20 MB.', 'wallpaper.mimes'=>'Please select a JPG, PNG or WebP image.']);
         $user = $request->user();
         $previous = $user->getAttribute('profile_photo_path');
         $photo = $request->file('photo');
@@ -47,7 +47,7 @@ class AccountController extends Controller
     }
 
     public function appearance(Request $request) {
-        $data=$request->validate(['action'=>'nullable|in:save,reset,remove','theme'=>'required_unless:action,reset|in:light,dark,system', 'intensity'=>'required_unless:action,reset|integer|min:0|max:100','blur'=>'required_unless:action,reset|integer|min:0|max:20','wallpaper'=>'exclude_if:action,reset,remove|nullable|image|mimes:jpg,jpeg,png,webp|max:5120']);
+        $data=$request->validate(['action'=>'nullable|in:save,reset,remove','theme'=>'required_unless:action,reset|in:light,dark,system', 'intensity'=>'required_unless:action,reset|integer|min:0|max:100','blur'=>'required_unless:action,reset|integer|min:0|max:20','wallpaper'=>'exclude_if:action,reset,remove|nullable|image|mimes:jpg,jpeg,png,webp|max:20480'], ['wallpaper.max'=>'The image exceeds the maximum file size of 20 MB.', 'wallpaper.mimes'=>'Please select a JPG, PNG or WebP image.']);
         $user=$request->user();$old=$user->wallpaper_path;$new=null;
         if(($data['action']??'save')==='reset'){$user->appearance_theme='light';$user->wallpaper_intensity=100;$user->wallpaper_blur=0;$user->wallpaper_path=null;}
         else {
@@ -55,7 +55,7 @@ class AccountController extends Controller
             if(($data['action']??'')==='remove')$user->wallpaper_path=null;
             elseif($request->hasFile('wallpaper')) {
                 $file=$request->file('wallpaper');$directory=public_path('uploads/wallpapers');if(!is_dir($directory))mkdir($directory,0755,true);
-                $new='uploads/wallpapers/'.\Illuminate\Support\Str::uuid().'.'.$file->extension();$file->move($directory,basename($new));$user->wallpaper_path=$new;
+                $new=app(\App\Services\WallpaperImage::class)->store($file, $directory);$user->wallpaper_path=$new;
             }
         }
         try{$user->save();}catch(\Throwable $error){if($new)@unlink(public_path($new));throw $error;}

@@ -24,7 +24,7 @@ class TrademarkExport
         $template = $this->templates()[$templateId ?: 'kept-standard'];
         if ($format === 'template') $format = 'xlsx';
         $visible = ResultsColumns::normalize($preferences)['visible'];
-        $columns = array_filter(array_diff_key(ResultsColumns::definitions(), array_flip(['select', 'edit'])), fn ($column, $key) => ($column['defaultVisible'] ?? true) || in_array($key, $visible, true), ARRAY_FILTER_USE_BOTH);
+        $columns = array_filter(array_diff_key(ResultsColumns::definitions(), array_flip(['select', 'edit', 'design'])), fn ($column, $key) => ($column['defaultVisible'] ?? true) || in_array($key, $visible, true), ARRAY_FILTER_USE_BOTH);
         $rows = $records->map(fn ($record) => array_map(fn ($key) => ResultsColumns::value($record, $key), array_keys($columns)))->all();
         $headers = array_column($columns, 'label');
         $path = tempnam(sys_get_temp_dir(), 'kept-export-');

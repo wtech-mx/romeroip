@@ -13,8 +13,11 @@
         <button type="button" class="legal-menu-toggle legal-control-feedback" id="legalMobileSidebarToggle" data-sidebar-toggle aria-label="Toggle sidebar" aria-controls="sidenav-main" aria-expanded="true"><i class="bi bi-list" aria-hidden="true"></i></button>
         <nav aria-label="Breadcrumb"><ol class="legal-breadcrumb">
             @if($module)<li><a href="{{ route($moduleRoute) }}">{{ $module }}</a></li>@endif
-            @if($isOpenFile)<li>@if($isFileEdit)<a href="{{ route('show.trademarks', $trademark->id) }}" data-breadcrumb-reference>File {{ $trademark->our_ref ?: '—' }}</a>@else<span data-breadcrumb-reference>File {{ $trademark->our_ref ?: '—' }}</span>@endif</li>@endif
+            @if($isOpenFile)
+            <li aria-current="page"><span data-breadcrumb-reference>File No. {{ $trademark->our_ref ?: '—' }}</span></li>
+            @else
             <li aria-current="page"><span>{{ $activePage }}</span></li>
+            @endif
         </ol></nav>
     </div>
     <div class="legal-header-tools">
@@ -28,7 +31,7 @@
     <button type="button" class="legal-filter-button legal-control-feedback" data-search-filters aria-label="Search Filters" title="Search Filters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></svg></button>
     @endif
     <div class="dropdown legal-new">
-        <button class="legal-new-button legal-control-feedback" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="New" title="New"><span class="legal-new-plus" aria-hidden="true">+</span></button>
+        <button class="legal-new-button legal-control-feedback" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="New" title="New"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
         <ul class="dropdown-menu dropdown-menu-end legal-menu-glass">
             <li><a class="dropdown-item" href="{{ route('create.trademarks') }}">New Trademark</a></li>
             <li><button class="dropdown-item" type="button" data-new-owner>New Owner</button></li>
@@ -38,7 +41,7 @@
         </ul>
     </div>
     <div class="dropdown">
-        <button class="legal-header-icon legal-control-feedback" type="button" aria-label="Notifications" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-bell" aria-hidden="true"></i></button>
+        <button class="legal-header-icon legal-control-feedback" type="button" aria-label="Notifications" data-bs-toggle="dropdown" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
         <div class="dropdown-menu dropdown-menu-end p-3"><p class="mb-0 text-sm">No notifications.</p></div>
     </div>
     <div class="dropdown legal-profile">

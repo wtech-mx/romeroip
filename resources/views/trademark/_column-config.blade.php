@@ -1,6 +1,7 @@
 <script type="application/json" id="tm-column-config">{!! json_encode([
     'definitions' => \App\Support\ResultsColumns::definitions(),
     'preferences' => \App\Support\ResultsColumns::normalize(auth()->user()->getAttribute('results_columns')),
+    'userId' => auth()->id(),
     'url' => route('account.results'),
     'token' => csrf_token(),
     'exportUrl' => route('trademarks.export'),

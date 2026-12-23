@@ -1,0 +1,20 @@
+PHPUnit 9.6.34 by Sebastian Bergmann and contributors.
+
+....F.                                                              6 / 6 (100%)
+
+Time: 00:09.566, Memory: 82.00 MB
+
+There was 1 failure:
+
+1) Tests\Feature\TrademarkFileTest::test_results_use_next_dates_and_include_saved_addresses_and_country
+Failed asserting that two strings are identical.
+--- Expected
++++ Actual
+@@ @@
+-'Establishment Street 11'
++''
+
+C:\laragon\www\romeroip\tests\Feature\TrademarkFileTest.php:961
+
+FAILURES!
+Tests: 6, Assertions: 126, Failures: 1.

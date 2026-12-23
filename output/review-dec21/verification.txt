@@ -1,0 +1,7 @@
+December 21 document review
+Implemented: Enter confirms all file dates without submission; logo background and remove controls; shared header/Columns icon interaction; Our Ref centering; header-only Select All dot; 24 shared column settings and reference default order; Design thumbnails; distinct Owner/Estab. Address values; preserved saved widths/order/visibility; per-user cross-tab preference sync; file breadcrumbs; Owner/Client close/remove animation; dropdown 8px gap/right alignment; header glass; 20 MB wallpaper validation and WebP optimization.
+Browser: Opera, isolated SQLite QA fixture at localhost:8789. Existing user records untouched.
+Observed: valid date 2 14 25 -> Feb/14/2025, invalid Feb 31 rejected; remained /trademarks/edit/1. All 50 page rows selected, header dot separate from row ticks. Shared settings rendered 24 controls in three equal columns in Results and Account Settings; responsive panel switches to one column. New and Notifications dropdown gap 8px and right alignment 0px.
+Automated verification: see php-tests.txt and js-tests.txt.
+No database migrations required by this change. No production deployment performed.
+Final browser confirmation: header and profile menu both rgba(255,255,255,.88), blur(20px); profile dropdown gap 8px, right edges aligned. Our Ref., selection, Edit and Trademark centers measured exactly equal.

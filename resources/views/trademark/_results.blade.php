@@ -60,6 +60,8 @@
                                 <input class="form-check-input js-select-trademark" type="checkbox" value="{{ $trademark->id }}" aria-label="Select trademark {{ $trademark->our_ref }}">
                             @elseif($key === 'edit')
                                 <a href="{{ route('edit.trademarks', $trademark->id) }}" class="tm-pencil-link" title="Edit" aria-label="Edit trademark {{ $trademark->our_ref }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5H6a2.5 2.5 0 0 0-2.5 2.5v11a2.5 2.5 0 0 0 2.5 2.5h11a2.5 2.5 0 0 0 2.5-2.5V12"/><path d="m14.5 5.5 4 4M10.5 17l-4 .75.75-4L17 4a2.12 2.12 0 0 1 3 3L10.5 17Z"/></svg></a>
+                            @elseif($key === 'design')
+                                @if($trademark->design)<div class="tm-result-design"><img loading="lazy" src="{{ asset('design/'.$trademark->design) }}" alt="{{ $trademark->trademark }}"></div>@endif
                             @else
                                 @php
                                     $value = \App\Support\ResultsColumns::value($trademark, $key);

@@ -310,16 +310,16 @@ class TrademarksController extends Controller
                 $foreign = $sort === 'owner' ? 'id_holder' : 'id_client';
                 $table = (new $model)->getTable();
                 $trademarks->orderBy($model::select('company_name')->whereColumn($table.'.id', 'trademark.'.$foreign)->limit(1), $direction);
-            } elseif (in_array($sort, ['owner_address', 'client_address'], true)) {
-                $model = $sort === 'owner_address' ? \App\Models\AddressHolder::class : AddressContact::class;
-                $foreign = $sort === 'owner_address' ? 'address_holder' : 'id_address';
+            } elseif (in_array($sort, ['owner_postal_address', 'client_address'], true)) {
+                $model = $sort !== 'client_address' ? \App\Models\AddressHolder::class : AddressContact::class;
+                $foreign = $sort !== 'client_address' ? 'address_holder' : 'id_address';
                 $table = (new $model)->getTable();
                 $trademarks->orderBy($model::select('address')->whereColumn($table.'.id', 'trademark.'.$foreign)->limit(1), $direction);
             } elseif ((\App\Support\ResultsColumns::definitions()[$sort]['type'] ?? '') === 'number') {
                 $cast = DB::getDriverName() === 'mysql' ? 'DECIMAL(30, 6)' : 'REAL';
                 $trademarks->orderByRaw("CAST(`{$sort}` AS {$cast}) {$direction}")->orderBy($sort, $direction);
             } else {
-                $trademarks->orderBy(\App\Support\ResultsColumns::definitions()[$sort]['field'] ?? $sort, $direction);
+                $trademarks->orderBy($sort === 'owner_address' ? 'industrial_address' : (\App\Support\ResultsColumns::definitions()[$sort]['field'] ?? $sort), $direction);
             }
             $trademarks->orderBy('id');
 

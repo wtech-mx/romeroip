@@ -1,0 +1,254 @@
+Trademarks — Formulario / Comportamiento de la tecla Enter en campos de fecha
+Actualmente, existe una inconsistencia en el comportamiento de la tecla Enter durante la captura de fechas dentro del formulario.
+Por ejemplo, al capturar la fecha correspondiente a Opposition Date, introduciendo manualmente 2 14 25, se presentan dos comportamientos distintos:
+Si se presiona Enter inmediatamente después de terminar de escribir la fecha, el sistema guarda el expediente y sale del modo de edición.
+Si se hace clic fuera del campo, la fecha adquiere automáticamente el formato Feb/14/2025. Si posteriormente se presiona Enter, el expediente no se guarda.
+
+Si aqui se da enter despues de escribir 25 la fecha no se confirma, en su lugar se guarda el expediente.
+
+Al confirmarse la fecha dando clic en otra superficie del formulario, la fecha adquiere el formato correcto, y eso esta bien, pero debería hacerlo también al dar enter.
+Comportamiento solicitado
+Al presionar Enter dentro de un campo de fecha, el sistema deberá validar y convertir la fecha capturada al formato establecido, por ejemplo, de 2 14 25 a Feb/14/2025.
+Este comportamiento deberá ser equivalente al que actualmente se ejecuta al hacer clic fuera del campo.
+El formulario deberá permanecer en modo de edición, permitiendo continuar con la captura de información.
+Presionar Enter dentro de un campo de fecha no deberá ejecutar la acción de guardar el expediente.
+Si la fecha introducida no es válida, deberá indicarse el error sin guardar el expediente ni salir del modo de edición.
+Aplicar esta corrección a todos los campos de fecha del formulario, no únicamente a Opposition Date.
+Conservar los formatos de fecha y las funcionalidades de captura existentes.
+Objetivo: evitar que el expediente se guarde involuntariamente mientras el usuario continúa capturando información.
+
+Trademarks — New Trademark / Image Container & Remove Image Button
+1. Fondo del contenedor de la imagen
+Cambiar el fondo gris del contenedor en el que se muestra la imagen de la marca por un fondo completamente blanco (#FFFFFF).
+Conservar las dimensiones, bordes, esquinas redondeadas y posición actuales del contenedor, sin modificar las proporciones de la imagen cargada.
+2. Icono de eliminación de imagen (×)
+Homologar su diseño y animación con el icono × que actualmente se encuentra dentro de la barra de Search.
+En su estado normal, deberá mostrarse únicamente el icono ×, sin círculo de fondo ni contorno.
+Al posicionar el cursor sobre el icono, deberá aparecer un fondo circular de color gris claro.
+Simultáneamente, el icono deberá girar 90° en sentido horario.
+Al retirar el cursor, el fondo circular deberá desaparecer y el icono deberá girar en sentido antihorario, regresando a su posición original.
+Reutilizar exactamente la misma animación, velocidad y suavidad del icono × de la barra de Search.
+Únicamente deberá girar el icono, no el fondo circular.
+Conservar la funcionalidad actual de eliminación de la imagen.
+
+
+
+
+kept — Header / Filters, New & Notifications
+1. Homologación de los iconos
+Corregir el diseño de los tres iconos ubicados en el encabezado superior:
+Filters.
+New (+).
+Notifications (campana).
+Actualmente, estos iconos presentan diferencias en su diseño, grosor de trazo y comportamiento visual.
+Los tres deberán pertenecer a la misma familia visual, manteniendo un tamaño proporcional, color negro, grosor de trazo uniforme y correcta alineación vertical.
+Reducir especialmente el grosor del signo +, ya que actualmente se ve demasiado grueso en comparación con los otros dos iconos.
+2. Estado normal
+Mostrar únicamente los iconos, tomando como referencia la apariencia actual del icono Filters.
+Eliminar los círculos blancos, bordes y fondos permanentes de los botones New y Notifications.
+Mantener una separación uniforme entre los tres iconos.
+3. Hover
+Al posicionar el cursor sobre cualquiera de los tres iconos:
+Mostrar un fondo circular de color gris claro.
+El círculo deberá aparecer suavemente y estar perfectamente centrado respecto al icono.
+Los tres círculos deberán tener exactamente el mismo diámetro.
+Al retirar el cursor, el fondo circular deberá desaparecer suavemente.
+4. Animaciones
+Aplicar a los tres iconos la misma animación de hover que actualmente tiene el botón Columns de Search Results.
+Asimismo, los tres deberán presentar una animación de pulsación al hacer clic.
+Mantener la misma velocidad, intensidad, duración y suavidad de las transiciones, evitando comportamientos distintos entre los controles.
+5. Consideraciones generales
+Las animaciones no deberán provocar desplazamientos ni cambios en las dimensiones del encabezado.
+Conservar las funcionalidades actuales de cada icono.
+Mantener el indicador de nuevas notificaciones de la campana.
+Conservar un área interactiva adecuada, aunque el fondo circular no sea visible.
+Aplicar esta corrección globalmente en todos los módulos de kept.
+
+
+
+Objetivo: conseguir tres iconos finos, discretos y visualmente uniformes, con un comportamiento y animaciones consistentes. El fondo circular deberá aparecer únicamente durante la interacción con el usuario, no de manera permanente.
+
+Trademarks — Search Results / Columns Button
+Homologar el diseño y comportamiento del icono Columns con los iconos Filters, New (+) y Notifications del encabezado superior.
+Eliminar la cápsula blanca, el borde y el fondo permanente.
+En su estado normal, mostrar únicamente el icono en color negro, con un trazo fino.
+Al posicionar el cursor sobre el icono, deberá aparecer un fondo circular de color gris claro, perfectamente centrado.
+Al retirar el cursor, el fondo circular deberá desaparecer suavemente.
+Aplicar las mismas animaciones de hover y pulsación establecidas para los iconos del encabezado.
+Mantener la correcta alineación vertical respecto al botón Export.
+Conservar el icono actual de Columns y todas sus funcionalidades.
+Las animaciones no deberán generar desplazamientos ni alterar la distribución de los elementos.
+El botón Export deberá permanecer sin modificaciones.
+
+
+
+Trademarks — Search Results / Alineación vertical de Our Ref.
+La corrección solicitada anteriormente se refiere específicamente a la posición vertical de los números de referencia dentro de cada fila.
+Como se aprecia en la imagen adjunta, el número 13703 se encuentra ligeramente elevado respecto a los demás elementos del mismo renglón.
+Se solicita:
+Centrar verticalmente el número de Our Ref. dentro de su celda.
+Alinear su centro con el centro del círculo de selección, el icono de Edit y el nombre de la marca.
+Revisar el padding, line-height y la alineación vertical del número de referencia.
+Aplicar esta corrección a todas las filas de Search Results.
+No modificar el encabezado Our Ref., el ancho de la columna, la tipografía ni la animación de subrayado.
+
+Trademarks — Search Results / Select All
+Modificar el diseño del indicador de selección ubicado en el encabezado de la primera columna de Search Results, cuya función es seleccionar todos los expedientes.
+En su estado no seleccionado, conservar el círculo vacío con borde fino de color gris claro.
+En su estado seleccionado, mostrar únicamente un punto negro en el centro, conservando el borde exterior fino de color gris claro.
+Eliminar el contorno circular negro grueso que aparece actualmente al seleccionar todos los expedientes.
+Conservar las dimensiones, posición y alineación del componente.
+Este cambio deberá aplicarse exclusivamente al círculo de selección del encabezado de la columna.
+Los círculos de selección individual de cada expediente deberán conservar su diseño actual: círculo negro con palomita blanca.
+No modificar las funcionalidades de selección individual ni de selección múltiple.
+
+No me gusta el círculo exterior asi en negro, solo quiero dar clic y que se ponga el puntito de en medio.
+
+kept — Search Results / Column Settings
+1. Distribución del panel de configuración de columnas
+Modificar la distribución del panel de configuración de columnas de Search Results conforme a la nueva imagen de referencia.
+Organizar los 24 elementos en tres columnas de exactamente el mismo ancho, con ocho renglones cada una.
+Incorporar dos líneas divisorias verticales, finas y de color gris claro.
+Mantener una separación uniforme entre las tres columnas y márgenes interiores suficientes a ambos lados de las líneas divisorias.
+Alinear correctamente los círculos de selección, etiquetas, campos numéricos y flechas de ordenamiento.
+Garantizar que los controles correspondientes a cada etiqueta se identifiquen claramente, sin confundirse con los de la columna contigua.
+Conservar la descripción actual:
+Customize column visibility, order, and width.
+2. Nuevo orden predeterminado
+Establecer el siguiente orden de columnas, siguiendo una secuencia horizontal, de izquierda a derecha y de arriba hacia abajo:
+
+Este será el nuevo orden predeterminado al presionar el botón Reset.
+Conservar la posibilidad de personalizar el orden, visibilidad y anchura de las columnas, respetando las restricciones de las primeras cuatro columnas fijas: Selection, Edit, Our Ref. y Trademark.
+
+
+En account settings debería verse como en Search y no asi:
+
+3. Nueva columna Design
+Incorporar una nueva columna denominada Design, inmediatamente después de Trademark.
+Esta columna deberá mostrar la imagen almacenada en el apartado Representation / Logo del formulario de cada marca.
+Utilizar directamente la imagen asociada al expediente, sin necesidad de cargarla nuevamente.
+Mostrar la imagen centrada horizontal y verticalmente dentro de su celda.
+Conservar sus proporciones originales, sin deformarla ni recortarla.
+Utilizar un fondo blanco para la visualización de la imagen.
+Cuando el expediente no tenga una imagen asociada, dejar la celda vacía.
+Design deberá ser una columna opcional, seleccionada de manera predeterminada, identificada mediante el círculo negro con palomita blanca.
+El usuario podrá activar o desactivar su visibilidad, modificar su anchura y cambiar su posición, al igual que con las demás columnas configurables.
+4. Nueva columna Owner Address
+Incorporar la columna Owner Address, inmediatamente después de Owner y antes de Estab. Address.
+Es importante distinguir ambos campos:
+Owner Address: deberá mostrar la información almacenada en el campo Address del titular.
+Estab. Address: deberá mostrar la información almacenada en el campo Estab. Address del titular, anteriormente denominado Industrial / Commercial Address.
+Ambas columnas deberán poder configurarse de manera independiente.
+5. Homologación con Account Settings
+Todos los cambios solicitados deberán aplicarse igualmente en la sección Results Preferences de Account Settings.
+Ambos paneles deberán compartir exactamente el mismo diseño, distribución y funcionamiento, incluyendo:
+Las 24 opciones de configuración.
+El nuevo orden predeterminado.
+Las tres columnas del mismo ancho.
+Las dos líneas divisorias verticales.
+Los círculos de selección.
+Los campos numéricos de anchura.
+Las flechas de ordenamiento.
+El botón Reset.
+La tipografía, dimensiones, colores, márgenes y espaciados.
+Las animaciones y efectos de hover.
+Actualmente, los iconos de las flechas de ordenamiento de Account Settings son distintos a los utilizados en Search Results.
+Homologar dichos iconos tomando como referencia los que actualmente se utilizan en el panel de configuración de columnas de Search Results, incluyendo sus dimensiones, grosor de trazo, fondo, esquinas redondeadas y estados habilitado y deshabilitado.
+Se deberá reutilizar el mismo componente de configuración de columnas en ambas secciones, evitando mantener dos versiones visuales o funcionales distintas.
+6. Sincronización de preferencias
+Los cambios realizados desde Search Results deberán reflejarse automáticamente en Results Preferences de Account Settings y viceversa.
+Ambas secciones deberán trabajar sobre las mismas preferencias de usuario.
+Conservar las configuraciones personalizadas previamente guardadas. El nuevo orden predeterminado deberá aplicarse al utilizar Reset o cuando el usuario no tenga una configuración personalizada.
+7. Consideraciones generales
+Mantener las dimensiones y proporciones actuales de los controles.
+No reducir el tamaño de la tipografía para acomodar los elementos.
+Evitar que las etiquetas se dividan letra por letra o que los controles se encimen al redimensionar la ventana.
+Conservar las funcionalidades existentes de selección, ordenamiento, exportación y almacenamiento de preferencias.
+No modificar los valores de anchura previamente establecidos únicamente por reorganizar las columnas.
+Objetivo: conseguir un panel de configuración visualmente equilibrado, organizado y funcional, manteniendo absoluta consistencia entre Search Results y Account Settings.
+
+Trademarks — Header / Corrección del Breadcrumb
+Corregir el breadcrumb ubicado junto al icono de contracción y expansión del Sidebar.
+Actualmente, se muestran simultáneamente el número de expediente y la palabra Search, provocando una distribución incorrecta en dos renglones.
+1. Comportamiento correcto
+El breadcrumb deberá actualizarse dinámicamente según la página activa:
+En la página de búsqueda: Trademarks › Search
+En la consulta o edición de un expediente: Trademarks › File No. 12874
+En la creación de un expediente: Trademarks › New Trademark
+El número que aparece después de File No. deberá corresponder automáticamente al valor de Our Ref. del expediente abierto.
+2. Diseño y alineación
+En todos los casos:
+Utilizar la tipografía Inter Display de 13 px.
+Mostrar Trademarks en color gris claro.
+Mostrar el chevron orientado hacia la derecha en color gris claro.
+Mostrar Search, File No. o New Trademark, según corresponda, en color negro.
+Mantener una separación horizontal uniforme entre los elementos.
+Mantener todos los elementos en un solo renglón, perfectamente alineados verticalmente con el icono de contracción y expansión del Sidebar.
+No subrayar los textos.
+3. Consideraciones generales
+El breadcrumb deberá actualizarse automáticamente al navegar entre las distintas páginas del módulo Trademarks.
+No deberán mostrarse simultáneamente los nombres de distintas páginas, duplicarse los chevrons ni dividirse el contenido en dos renglones.
+Conservar las dimensiones, posición y diseño actuales del encabezado.
+Mal:
+
+
+Bien:
+
+
+
+
+kept — New Owner & New Client / Homologación de iconos de cierre y eliminación
+Homologar el diseño y comportamiento de todos los iconos × utilizados en las cortinillas New Owner y New Client, incluyendo el icono de cierre de la cortinilla y los iconos de eliminación de campos adicionales.
+En su estado normal, mostrar únicamente el icono × en color negro, sin fondo circular ni borde permanente.
+Eliminar tanto los círculos blancos como los círculos negros que aparecen actualmente.
+Al posicionar el cursor sobre el icono, deberá aparecer un fondo circular de color gris claro.
+Simultáneamente, el icono deberá girar en sentido horario.
+Al retirar el cursor, el icono deberá girar en sentido antihorario, regresando a su posición original, mientras desaparece suavemente el fondo circular.
+Reutilizar exactamente la misma animación, velocidad y transición del icono × de la barra de Search.
+Conservar las funcionalidades actuales de cierre y eliminación de cada icono.
+Aplicar esta corrección tanto en Company como en Individual, en ambas cortinillas.
+
+
+kept — Header / Alineación de menús desplegables
+Homologar la posición de los menús desplegables correspondientes a los siguientes controles del encabezado:
+New (+).
+Notifications (campana).
+Profile (avatar).
+Tomar como referencia la distancia que actualmente existe entre el icono + y su menú desplegable.
+Los tres menús deberán:
+Desplegarse inmediatamente debajo de su respectivo icono.
+Mantener exactamente la misma separación vertical respecto al elemento que los activa.
+Alinear su extremo derecho con el extremo derecho del área interactiva del icono correspondiente.
+Conservar su posición relativa al redimensionar la ventana o al contraer y expandir el Sidebar.
+Mantener sus dimensiones, transparencia, sombra, esquinas redondeadas y animaciones actuales.
+La posición de cada menú deberá calcularse tomando como referencia su respectivo icono y no el borde inferior del encabezado.
+No modificar el contenido ni las funcionalidades de los menús.
+Aplicar esta corrección globalmente en todos los módulos de kept.
+Bien:
+
+
+Mal:
+
+
+
+kept — Header / Homologación de transparencia
+Aplicar al contenedor rectangular del encabezado superior exactamente el mismo porcentaje de transparencia que actualmente tienen los menús desplegables de New (+), Notifications y Profile.
+Utilizar el mismo nivel de opacidad, tonalidad de fondo y efecto de desenfoque (backdrop blur).
+Mantener las dimensiones, márgenes, posición y esquinas redondeadas actuales del encabezado.
+Aplicar la transparencia únicamente al fondo del contenedor, sin afectar la opacidad de los textos, iconos, barra de Search ni fotografía de perfil.
+Aplicar este cambio globalmente en todos los módulos y formularios de kept.
+No modificar la transparencia de los menús desplegables existentes, ya que estos deberán utilizarse como referencia.
+Objetivo: homologar el efecto de cristal translúcido del encabezado con el de los menús desplegables, manteniendo una apariencia visual uniforme.
+
+
+kept — Account Settings / Wallpaper Upload
+Establecer un límite máximo de 20 MB por archivo para la carga de imágenes de Wallpaper.
+Admitir los formatos JPG, PNG y WebP.
+Validar el tamaño y formato del archivo antes de cargarlo.
+Si la imagen supera el límite establecido, mostrar el siguiente mensaje:
+The image exceeds the maximum file size of 20 MB.
+Optimizar la imagen para su visualización, procurando conservar su calidad y resolución.
+Evitar que el wallpaper afecte la velocidad de carga o el rendimiento general de kept.
+Si el archivo no cumple con los requisitos, conservar el wallpaper previamente seleccionado.
+
+

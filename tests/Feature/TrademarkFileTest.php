@@ -11,6 +11,57 @@ use Tests\TestCase;
 
 class TrademarkFileTest extends TestCase
 {
+    public function test_december_columns_preserve_custom_preferences_and_distinguish_addresses(): void
+    {
+        $definitions = \App\Support\ResultsColumns::definitions();
+        $this->assertCount(24, $definitions);
+        $defaults = \App\Support\ResultsColumns::normalize(null);
+        $this->assertSame(['select','edit','our_ref','trademark','design','class'], array_slice($defaults['order'],0,6));
+        $this->assertContains('design', $defaults['visible']);
+        $old = ['order'=>['select','edit','our_ref','trademark','client','owner','owner_address'], 'visible'=>['client','owner'], 'widths'=>['owner'=>333,'owner_address'=>287]];
+        $preferences = \App\Support\ResultsColumns::normalize($old);
+        $this->assertSame(333, $preferences['widths']['owner']);
+        $this->assertSame(287, $preferences['widths']['owner_address']);
+        $this->assertNotContains('owner_address',$preferences['visible']);
+        $this->assertContains('design',$preferences['visible']);
+        $this->assertLessThan(array_search('owner',$preferences['order']),array_search('client',$preferences['order']));
+        $record = new Trademarks(['industrial_address'=>'Establishment']);
+        $record->setRelation('AddressHolder',new \App\Models\AddressHolder(['address'=>'Postal','commercial_address'=>'Establishment']));
+        $this->assertSame('Postal',\App\Support\ResultsColumns::value($record,'owner_postal_address'));
+        $this->assertSame('Establishment',\App\Support\ResultsColumns::value($record,'owner_address'));
+    }
+
+    public function test_wallpaper_accepts_twenty_mb_and_rejects_larger_files_without_replacing_saved_image(): void
+    {
+        $this->extendClientsAndAppearance();
+        DB::table('users')->insert(['id'=>1,'name'=>'One','email'=>'one@example.test']);
+        $user=auth()->user();$user->exists=true;$user->setTable('users');
+        $user->setRawAttributes((array)DB::table('users')->where('id',1)->first(),true);
+        $data=['theme'=>'light','intensity'=>100,'blur'=>0];
+        $this->postJson(route('account.appearance'),$data+['wallpaper'=>\Illuminate\Http\UploadedFile::fake()->image('valid.png',40,20)->size(20480)])->assertRedirect();
+        $saved=DB::table('users')->where('id',1)->value('wallpaper_path');
+        try {
+            $this->assertFileExists(public_path($saved));
+            $this->assertSame('image/webp',getimagesize(public_path($saved))['mime']);
+            $this->postJson(route('account.appearance'),$data+['wallpaper'=>\Illuminate\Http\UploadedFile::fake()->image('too-large.png')->size(20481)])
+                ->assertUnprocessable()->assertJsonPath('errors.wallpaper.0','The image exceeds the maximum file size of 20 MB.');
+            $this->postJson(route('account.appearance'),$data+['wallpaper'=>\Illuminate\Http\UploadedFile::fake()->create('bad.gif',1,'image/gif')])->assertUnprocessable();
+            $this->assertSame($saved,DB::table('users')->where('id',1)->value('wallpaper_path'));
+            $this->assertFileExists(public_path($saved));
+        } finally { @unlink(public_path($saved)); }
+    }
+
+    public function test_results_design_uses_existing_image_and_missing_design_is_empty(): void
+    {
+        Trademarks::create(['trademark'=>'With Design','our_ref'=>'1','status'=>'Pending','design'=>'existing-logo.png']);
+        Trademarks::create(['trademark'=>'No Design','our_ref'=>'2','status'=>'Pending']);
+        $response=$this->get(route('advance_search'))->assertOk();
+        $doc=$this->document($response->getContent());
+        $this->assertSame(1,$doc->query('//tbody/tr/td[@data-column="design"]//img')->length);
+        $this->assertStringEndsWith('/design/existing-logo.png',$doc->query('//tbody/tr/td[@data-column="design"]//img')->item(0)->getAttribute('src'));
+        $this->assertSame('',trim($doc->query('//tbody/tr[2]/td[@data-column="design"]')->item(0)->textContent));
+    }
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -787,7 +838,7 @@ class TrademarkFileTest extends TestCase
             ->assertRedirect(route('show.trademarks', 1))->assertSessionHasNoErrors();
         $this->assertDatabaseHas('trademark', ['id' => 1, 'client_ref' => $reference]);
         foreach (['edit.trademarks', 'show.trademarks'] as $route) {
-            $response = $this->get(route($route, 1))->assertOk()->assertSee('3D Mark')->assertSee('File 13545');
+            $response = $this->get(route($route, 1))->assertOk()->assertSee('3D Mark')->assertSee('File No. 13545');
             $document = $this->document($response->getContent());
             $this->assertSame(9, $document->query('//*[@data-section-link]')->length);
             foreach ($document->query('//*[@data-section-link]') as $link) {
@@ -863,7 +914,7 @@ class TrademarkFileTest extends TestCase
         $doc = $this->document($response->getContent());
         $this->assertSame(2, $doc->query('//*[@data-results-pagination]')->length);
         $this->assertSame(2, $doc->query('//*[@data-results-page-size]/option[@selected and @value="50"]')->length);
-        $this->assertSame(22, $doc->query('//table[@id="products-list"]/thead/tr/th')->length);
+        $this->assertSame(24, $doc->query('//table[@id="products-list"]/thead/tr/th')->length);
         $this->assertSame('Search Results', trim($doc->query('//*[contains(@class,"tm-results-panel")]//h5')->item(0)->textContent));
         $this->assertSame(2, $doc->query('//*[@data-results-page and normalize-space(.)="Last"]')->length);
         $response = $this->get(route('advance_search', ['status' => 'Live', 'page' => 3]))->assertOk();
@@ -909,15 +960,15 @@ class TrademarkFileTest extends TestCase
     {
         $owner = DB::table('holder')->insertGetId(['company_name' => 'Owner Test']);
         $client = DB::table('clients')->insertGetId(['company_name' => 'Client Test']);
-        $oa = DB::table('address_holder')->insertGetId(['id_holder' => $owner, 'address' => 'Owner Street 10']);
+        $oa = DB::table('address_holder')->insertGetId(['id_holder' => $owner, 'address' => 'Owner Street 10', 'commercial_address' => 'Establishment Street 11']);
         $ca = DB::table('adress_clients')->insertGetId(['id_clients' => $client, 'address' => 'Client Street 20']);
         $record = new Trademarks(); $record->forceFill(['trademark' => 'Dates and Addresses', 'status' => 'Registered', 'our_ref' => '123',
-            'id_holder' => $owner, 'id_client' => $client, 'address_holder' => $oa, 'id_address' => $ca, 'country' => 'MX',
+            'industrial_address' => 'Establishment Street 11', 'id_holder' => $owner, 'id_client' => $client, 'address_holder' => $oa, 'id_address' => $ca, 'country' => 'MX',
             'next_renewal' => '2034-07-12', 'last_renewal' => '2024-07-12', 'next_declaration' => '2030-07-12', 'last_declaration' => '2027-07-12'])->save();
         $response = $this->get(route('advance_search'))->assertOk();
         $doc = $this->document($response->getContent());
         foreach (['last_renewal' => 'Jul/12/2034', 'previous_renewal' => 'Jul/12/2024', 'last_declaration' => 'Jul/12/2030',
-            'previous_declaration' => 'Jul/12/2027', 'owner_address' => 'Owner Street 10', 'client_address' => 'Client Street 20', 'country' => 'Mexico'] as $key => $value) {
+            'previous_declaration' => 'Jul/12/2027', 'owner_postal_address' => 'Owner Street 10', 'owner_address' => 'Establishment Street 11', 'client_address' => 'Client Street 20', 'country' => 'Mexico'] as $key => $value) {
             $this->assertSame($value, trim($doc->query('//tbody/tr/td[@data-column="'.$key.'"]')->item(0)->textContent));
         }
         $this->get(route('show.trademarks', $record->id))->assertOk()->assertSee('Search by file, application or registration number...');
@@ -928,7 +979,7 @@ class TrademarkFileTest extends TestCase
         $old = ['order' => ['select','edit','our_ref','trademark','last_renewal','owner','client','origin'], 'visible' => ['our_ref','trademark','owner']];
         $preferences = \App\Support\ResultsColumns::normalize($old);
         $this->assertSame(array_search('last_renewal', $preferences['order']) + 1, array_search('previous_declaration', $preferences['order']));
-        $this->assertSame(array_search('owner', $preferences['order']) + 1, array_search('owner_address', $preferences['order']));
+        $this->assertSame(array_search('owner_postal_address', $preferences['order']) + 1, array_search('owner_address', $preferences['order']));
         $this->assertNotContains('owner_address', $preferences['visible']);
     }
 
@@ -963,8 +1014,8 @@ class TrademarkFileTest extends TestCase
                     $this->assertSame('2', $sheet->getCell('A3')->getValue());
                     $this->assertSame(3, $sheet->getHighestRow());
                     $this->assertSame($one->trademark, $sheet->getCell('B3')->getValue());
-                    $this->assertSame('s', $sheet->getCell('O3')->getDataType());
-                    $this->assertSame('=1+1', $sheet->getCell('O3')->getValue());
+                    $this->assertSame('s', $sheet->getCell('P3')->getDataType());
+                    $this->assertSame('=1+1', $sheet->getCell('P3')->getValue());
                     $this->assertSame('Helvetica Neue', $sheet->getCell('B3')->getStyle()->getFont()->getName());
                     $this->assertSame(10.0, $sheet->getCell('B3')->getStyle()->getFont()->getSize());
                     $this->assertSame(120, $sheet->getSheetView()->getZoomScale());
@@ -972,7 +1023,7 @@ class TrademarkFileTest extends TestCase
                     $this->assertSame('FFD9D9D9', $sheet->getStyle('A1')->getFill()->getStartColor()->getARGB());
                     $this->assertSame('thin', $sheet->getStyle('A2')->getBorders()->getLeft()->getBorderStyle());
                     $this->assertSame('center', $sheet->getStyle('A2')->getAlignment()->getHorizontal());
-                    $this->assertStringContainsString('mmm/dd/yyyy', $sheet->getStyle('H3')->getNumberFormat()->getFormatCode());
+                    $this->assertStringContainsString('mmm/dd/yyyy', $sheet->getStyle('J3')->getNumberFormat()->getFormatCode());
                     $this->assertGreaterThan(21, $sheet->getRowDimension(3)->getRowHeight());
                     $book->disconnectWorksheets();
                 } elseif ($format === 'csv') {

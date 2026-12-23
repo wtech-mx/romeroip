@@ -105,6 +105,12 @@
         }
         display.addEventListener('input', clearError);
         display.addEventListener('blur', commit);
+        display.addEventListener('keydown', event => {
+            if (event.key !== 'Enter') return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            commit();
+        });
         // jQuery calculations also trigger this event when derived deadlines change.
         if (root.jQuery) root.jQuery(native).on('change', () => { display.value = format(native.value); clearError(); });
         else native.addEventListener('change', () => { display.value = format(native.value); clearError(); });

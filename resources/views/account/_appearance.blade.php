@@ -7,6 +7,6 @@
 <div class="appearance-actions"><label class="btn" for="appearance-wallpaper" tabindex="0" role="button">Change Wallpaper</label><button class="btn" type="submit" name="action" value="remove" formnovalidate>Remove Wallpaper</button></div>
 <label for="wallpaper-intensity">Wallpaper Intensity <output data-intensity-output></output></label><input id="wallpaper-intensity" name="intensity" type="range" min="0" max="100" value="{{ $account->wallpaper_intensity ?? 100 }}">
 <label for="wallpaper-blur">Wallpaper Blur <output data-blur-output></output></label><input id="wallpaper-blur" name="blur" type="range" min="0" max="20" value="{{ $account->wallpaper_blur ?? 0 }}">
-@error('wallpaper')<p role="alert">{{ $message }}</p>@enderror
+<p role="alert" data-wallpaper-error @if(!$errors->has('wallpaper')) hidden @endif>{{ $errors->first('wallpaper') }}</p>
 <div class="appearance-actions"><button class="btn" type="submit" name="action" value="reset" formnovalidate>Reset to Default</button><button class="btn" type="submit" name="action" value="save">Save Appearance</button></div>
 </form></section>
